@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工作台 - 企项一体化管控平台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="header-left">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                </div>
+                <span class="logo-text">企项一体化管控平台</span>
+            </a>
+            <nav class="header-nav">
+                <a href="index.html" class="nav-item active">工作台</a>
+                <a href="pages/project-list.html" class="nav-item">项目管理</a>
+                <a href="pages/resource-config.html" class="nav-item">资源中心</a>
+                <a href="pages/dashboard.html" class="nav-item">数据看板</a>
+            </nav>
+        </div>
+        <div class="header-right">
+            <div class="header-icon-btn" title="搜索">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <div class="header-icon-btn" title="消息">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                <span class="dot"></span>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar">张</div>
+                <span class="user-name">张经理</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-placeholder)"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主布局 -->
+    <div class="main-container">
+        <!-- 左侧菜单 -->
+        <aside class="sidebar">
+            <div class="menu-section">
+                <div class="menu-group-title">项目启动与策划</div>
+                
+                <div class="menu-item has-submenu expanded" data-menu="project-init">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    <span class="menu-text">项目立项</span>
+                    <span class="menu-badge danger">3</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu expanded">
+                    <a href="pages/project-init-apply.html" class="submenu-item">立项申请</a>
+                    <a href="pages/project-init-approval.html" class="submenu-item">立项审批 <span class="menu-badge danger">2</span></a>
+                    <a href="pages/project-init-list.html" class="submenu-item">立项台账</a>
+                </div>
+
+                <div class="menu-item has-submenu" data-menu="resource">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span class="menu-text">资源配置</span>
+                    <span class="menu-badge warning">3</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu">
+                    <a href="pages/resource-config.html" class="submenu-item">待配置项目</a>
+                    <a href="pages/resource-config-detail.html" class="submenu-item">人员配置</a>
+                    <a href="pages/resource-conflict.html" class="submenu-item">资源冲突检测</a>
+                </div>
+
+                <div class="menu-item has-submenu" data-menu="manager">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span class="menu-text">项目经理任命</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu">
+                    <a href="pages/manager-apply.html" class="submenu-item">任命申请</a>
+                    <a href="pages/manager-approval.html" class="submenu-item">任命审批</a>
+                    <a href="pages/manager-list.html" class="submenu-item">任命台账</a>
+                </div>
+
+                <div class="menu-item has-submenu" data-menu="handover">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    <span class="menu-text">项目交底</span>
+                    <span class="menu-badge success">2</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu">
+                    <a href="pages/handover-contract.html" class="submenu-item">合同交底 <span class="menu-badge success">1</span></a>
+                    <a href="pages/handover-project.html" class="submenu-item">项目交底 <span class="menu-badge success">1</span></a>
+                    <a href="pages/handover-list.html" class="submenu-item">交底记录</a>
+                </div>
+
+                <div class="menu-item has-submenu" data-menu="plan">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    <span class="menu-text">项目策划</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu">
+                    <a href="pages/plan-schedule.html" class="submenu-item">进度计划</a>
+                    <a href="pages/plan-budget.html" class="submenu-item">成本预算</a>
+                    <a href="pages/plan-risk.html" class="submenu-item" style="color:var(--text-placeholder)">风险控制 <span style="font-size:10px;background:var(--bg-hover);padding:1px 6px;border-radius:3px;color:var(--text-regular)">暂缓</span></a>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-group-title">项目执行</div>
+                <a href="pages/project-execution.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span class="menu-text">项目执行</span>
+                </a>
+                <a href="pages/progress-manage.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    <span class="menu-text">进度管理</span>
+                </a>
+                <a href="pages/cost-manage.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    <span class="menu-text">成本管理</span>
+                </a>
+                <a href="pages/quality-manage.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <span class="menu-text">质量管理</span>
+                </a>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-group-title">系统管理</div>
+                <a href="pages/position-rules.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span class="menu-text">岗位配置规则</span>
+                </a>
+                <a href="pages/code-rules.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                    <span class="menu-text">编码规则设置</span>
+                </a>
+            </div>
+        </aside>
+
+            <!-- 数据概览 -->
+            <div class="stats-row">
+                <a href="pages/project-list.html" class="stat-card blue">
+                    <div class="stat-top">
+                        <span class="stat-label">在建项目</span>
+                        <div class="stat-icon blue">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="stat-total">24</div>
+                    <div class="stat-change"><span class="up">+3</span> 本月新增</div>
+                </a>
+                <a href="pages/project-init-apply.html" class="stat-card green">
+                    <div class="stat-top">
+                        <span class="stat-label">待立项</span>
+                        <div class="stat-icon green">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="stat-pending">8</div>
+                    <div class="stat-change"><span class="up">+2</span> 较上周</div>
+                </a>
+                <a href="pages/resource-todo.html" class="stat-card orange">
+                    <div class="stat-top">
+                        <span class="stat-label">待配置</span>
+                        <div class="stat-icon orange">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="stat-config">5</div>
+                    <div class="stat-change">需尽快处理</div>
+                </a>
+            </div>
+
+            <!-- 快捷操作 -->
+            <div class="quick-actions">
+                <a href="pages/project-init-apply.html" class="quick-btn">
+                    <div class="quick-btn-icon blue">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    </div>
+                    <div>
+                        <div class="quick-btn-text">新建立项</div>
+                        <div class="quick-btn-desc">合同/商机/直接立项</div>
+                    </div>
+                </a>
+                <a href="pages/resource-config.html" class="quick-btn">
+                    <div class="quick-btn-icon green">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                    </div>
+                    <div>
+                        <div class="quick-btn-text">资源配置</div>
+                        <div class="quick-btn-desc">人员分配与冲突检测</div>
+                    </div>
+                </a>
+                <a href="pages/handover-contract.html" class="quick-btn">
+                    <div class="quick-btn-icon orange">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    </div>
+                    <div>
+                        <div class="quick-btn-text">项目交底</div>
+                        <div class="quick-btn-desc">合同交底与项目交底</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- 待办任务 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <span class="card-title-bar"></span>
+                        待办任务
+                    </div>
+                    <a href="pages/todo-list.html" class="card-extra">
+                        查看全部
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                    </a>
+                </div>
+                <div class="tabs">
+                    <button class="tab active" data-tab="all">
+                        全部 <span class="tab-count danger">10</span>
+                    </button>
+                    <button class="tab" data-tab="approval">
+                        审批 <span class="tab-count primary">3</span>
+                    </button>
+                    <button class="tab" data-tab="task">
+                        任务 <span class="tab-count success">5</span>
+                    </button>
+                    <button class="tab" data-tab="remind">
+                        提醒 <span class="tab-count" style="background:var(--bg-hover);color:var(--text-regular)">2</span>
+                    </button>
+                </div>
+                <div class="todo-list" id="todo-list">
+                    <!-- 待办列表将通过JS动态渲染 -->
+                </div>
+            </div>
+
+            <!-- 功能模块 -->
+            <div class="module-grid">
+                <div class="module-card">
+                    <div class="module-head">
+                        <div class="module-icon red">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        </div>
+                        <div>
+                            <div class="module-name">项目立项</div>
+                            <div class="module-desc">三种来源 · 等级划分</div>
+                        </div>
+                    </div>
+                    <div class="module-links">
+                        <a href="pages/project-init-apply.html" class="module-link">
+                            <div class="module-link-left"><span class="link-dot red"></span> 立项申请</div>
+                            <span class="module-link-arrow">→</span>
+                        </a>
+                        <a href="pages/project-init-approval.html" class="module-link">
+                            <div class="module-link-left"><span class="link-dot red"></span> 立项审批</div>
+                            <span class="module-link-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-head">
+                        <div class="module-icon blue">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <div>
+                            <div class="module-name">资源配置</div>
+                            <div class="module-desc">按等级配置 · 冲突检测</div>
+                        </div>
+                    </div>
+                    <div class="module-links">
+                        <a href="pages/resource-config.html" class="module-link">
+                            <div class="module-link-left"><span class="link-dot blue"></span> 人员配置</div>
+                            <span class="module-link-arrow">→</span>
+                        </a>
+                        <a href="pages/resource-conflict.html" class="module-link">
+                            <div class="module-link-left"><span class="link-dot blue"></span> 资源冲突检测</div>
+                            <span class="module-link-arrow">→</span>
+                        </a>
+                        <a href="pages/resource-todo.html" class="module-link">
+                            <div class="module-link-left"><span class="link-dot blue"></span> 配置待办</div>
+                            <span class="module-link-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-head">
+                        <div class="module-icon green">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                        </div>
+                        <div>
+                            <div class="module-name">项目交底</div>
+                            <div class="module-desc">合同交底 · 项目交底</div>
+                        </div>
+                    </div>
+                    <div class="module-links">
+                        <a href="pages/handover-contract.html" class="module-link">
+                            <div class="module-link-left"><span class="link-dot green"></span> 合同交底</div>
+                            <span class="module-link-arrow">→</span>
+                        </a>
+                        <a href="pages/handover-project.html" class="module-link">
+                            <div class="module-link-left"><span class="link-dot green"></span> 项目交底</div>
+                            <span class="module-link-arrow">→</span>
+                        </a>
+                        <a href="pages/handover-list.html" class="module-link">
+                            <div class="module-link-left"><span class="link-dot green"></span> 交底记录</div>
+                            <span class="module-link-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script>
+        // 工作台页面特定逻辑
+        document.addEventListener('DOMContentLoaded', () => {
+            // 渲染待办列表
+            renderTodoList();
+            
+            // 绑定标签切换
+            bindTabSwitch();
+        });
+
+        // 渲染待办列表
+        function renderTodoList(filter = 'all') {
+            const todoList = document.getElementById('todo-list');
+            const todos = MockData.getTodos();
+            
+            let filteredTodos = todos;
+            if (filter !== 'all') {
+                filteredTodos = todos.filter(todo => todo.type === filter);
+            }
+
+            if (filteredTodos.length === 0) {
+                todoList.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">📋</div>
+                        <div class="empty-title">暂无待办事项</div>
+                        <div class="empty-desc">当前没有${filter === 'all' ? '' : '该类型的'}待办任务</div>
+                    </div>
+                `;
+                return;
+            }
+
+            todoList.innerHTML = filteredTodos.map(todo => `
+                <a href="pages/todo-detail.html?id=${todo.id}" class="todo-item">
+                    <span class="todo-tag ${todo.type}">${getTodoTypeName(todo.type)}</span>
+                    <div class="todo-body">
+                        <div class="todo-title">${todo.title}</div>
+                        <div class="todo-meta">${todo.meta}</div>
+                    </div>
+                    <span class="todo-time">${todo.time}</span>
+                </a>
+            `).join('');
+        }
+
+        // 获取待办类型名称
+        function getTodoTypeName(type) {
+            const names = {
+                approval: '审批',
+                task: '任务',
+                remind: '提醒'
+            };
+            return names[type] || type;
+        }
+
+        // 绑定标签切换
+        function bindTabSwitch() {
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // 移除所有活动状态
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    // 设置当前为活动
+                    tab.classList.add('active');
+                    // 重新渲染列表
+                    const filter = tab.dataset.tab;
+                    renderTodoList(filter);
+                });
+            });
+        }
+    </script>
+</body>
+</html>

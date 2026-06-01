@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>任命台账 - 企项一体化管控平台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/common.css">
+    <style>
+        .stat-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-regular);
+        }
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .filter-tab {
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            background: var(--bg-base);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+        .filter-tab:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .filter-tab.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+        .filter-tab .count {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 11px;
+            margin-left: 4px;
+        }
+        .filter-tab.active .count {
+            background: rgba(255,255,255,0.2);
+        }
+        .table-project-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .project-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .project-info {
+            display: flex;
+            flex-direction: column;
+        }
+        .project-name {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        .project-meta {
+            font-size: 11px;
+            color: var(--text-regular);
+        }
+        .manager-cell {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .manager-avatar-sm {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .action-btn {
+            padding: 4px 10px;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            font-weight: 500;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        .action-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+        .action-btn.primary {
+            background: var(--primary);
+            color: white;
+        }
+        .action-btn.warning {
+            background: #d97706;
+            color: white;
+        }
+        .action-btn.warning:hover {
+            background: #b45309;
+        }
+        .action-btn.danger {
+            background: #dc2626;
+            color: white;
+        }
+        .action-btn.danger:hover {
+            background: #b91c1c;
+        }
+        .action-btn.secondary {
+            background: #64748b;
+            color: white;
+        }
+        .action-btn.secondary:hover {
+            background: #475569;
+        }
+        /* 弹窗样式 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-content {
+            background: white;
+            border-radius: var(--radius-lg);
+            width: 600px;
+            max-height: 80vh;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-base);
+        }
+        .modal-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: var(--bg-hover);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-body {
+            padding: 24px;
+            max-height: 50vh;
+            overflow-y: auto;
+        }
+        .detail-section {
+            margin-bottom: 20px;
+        }
+        .detail-section:last-child {
+            margin-bottom: 0;
+        }
+        .detail-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-regular);
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .detail-label {
+            font-size: 12px;
+            color: var(--text-regular);
+        }
+        .detail-value {
+            font-size: 14px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+        .detail-value.amount {
+            font-size: 18px;
+            font-weight: 700;
+            color: #059669;
+        }
+        .manager-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: var(--bg-base);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+        }
+        .manager-card-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        .manager-card-info {
+            flex: 1;
+        }
+        .manager-card-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+        .manager-card-meta {
+            font-size: 12px;
+            color: var(--text-regular);
+        }
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .status-badge.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .status-badge.warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .status-badge.danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .modal-footer {
+            padding: 16px 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            background: var(--bg-base);
+        }
+        /* 变更区域 */
+        .change-section {
+            background: #f0f9ff;
+            border: 1px solid #0ea5e9;
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-top: 16px;
+        }
+        .change-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #0369a1;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .change-arrow {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 12px;
+        }
+        .change-from, .change-to {
+            flex: 1;
+            padding: 12px;
+            background: white;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+        }
+        .change-label {
+            font-size: 11px;
+            color: var(--text-regular);
+            margin-bottom: 8px;
+        }
+        .manager-select-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px;
+            background: var(--bg-base);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+        }
+        .manager-select-card:hover {
+            background: var(--primary-light);
+        }
+        .manager-select-card .manager-avatar-sm {
+            width: 32px;
+            height: 32px;
+            font-size: 12px;
+        }
+        .manager-select-text {
+            font-size: 13px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                </div>
+                <span class="logo-text">企项一体化管控平台</span>
+            </a>
+            <nav class="header-nav">
+                <a href="../index.html" class="nav-item">工作台</a>
+                <a href="project-list.html" class="nav-item">项目管理</a>
+                <a href="resource-config.html" class="nav-item">资源中心</a>
+                <a href="dashboard.html" class="nav-item">数据看板</a>
+            </nav>
+        </div>
+        <div class="header-right">
+            <div class="header-icon-btn" title="搜索">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <div class="header-icon-btn" title="消息">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                <span class="dot"></span>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar">张</div>
+                <span class="user-name">张经理</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="menu-section">
+                <div class="menu-group-title">项目启动与策划</div>
+                
+                <div class="menu-item has-submenu  " data-menu="project-init">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    <span class="menu-text">项目立项</span>
+                    <span class="menu-badge danger">3</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu ">
+                    <a href="project-init-apply.html" class="submenu-item">立项申请</a>
+                    <a href="project-init-approval.html" class="submenu-item">立项审批 <span class="menu-badge danger">2</span></a>
+                    <a href="project-init-list.html" class="submenu-item">立项台账</a>
+                </div>
+
+                <div class="menu-item has-submenu  " data-menu="resource">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span class="menu-text">资源配置</span>
+                    <span class="menu-badge warning">3</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu ">
+                    <a href="resource-config.html" class="submenu-item">待配置项目</a>
+                    <a href="resource-configured.html" class="submenu-item">已配置项目</a>
+                </div>
+
+                <div class="menu-item has-submenu expanded active" data-menu="manager">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span class="menu-text">项目经理任命</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu expanded">
+                    <a href="manager-apply.html" class="submenu-item">任命申请</a>
+                    <a href="manager-approval.html" class="submenu-item">任命审批</a>
+                    <a href="manager-list.html" class="submenu-item active">任命台账</a>
+                </div>
+
+                <div class="menu-item has-submenu  " data-menu="handover">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    <span class="menu-text">项目交底</span>
+                    <span class="menu-badge success">2</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu ">
+                    <a href="handover-contract.html" class="submenu-item">合同交底 <span class="menu-badge success">1</span></a>
+                    <a href="handover-project.html" class="submenu-item">项目交底 <span class="menu-badge success">1</span></a>
+                    <a href="handover-list.html" class="submenu-item">交底记录</a>
+                </div>
+
+                <div class="menu-item has-submenu  " data-menu="plan">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    <span class="menu-text">项目策划</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu ">
+                    <a href="plan-schedule.html" class="submenu-item">进度计划</a>
+                    <a href="plan-budget.html" class="submenu-item">成本预算</a>
+                    <a href="plan-risk.html" class="submenu-item" style="color:var(--text-placeholder)">风险控制 <span style="font-size:10px;background:var(--bg-hover);padding:1px 6px;border-radius:3px;color:var(--text-regular)">暂缓</span></a>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-group-title">项目执行</div>
+                <a href="project-execution.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span class="menu-text">项目执行</span>
+                </a>
+                <a href="progress-manage.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    <span class="menu-text">进度管理</span>
+                </a>
+                <a href="cost-manage.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    <span class="menu-text">成本管理</span>
+                </a>
+                <a href="quality-manage.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <span class="menu-text">质量管理</span>
+                </a>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-group-title">系统管理</div>
+                <a href="position-rules.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span class="menu-text">岗位配置规则</span>
+                </a>
+                <a href="code-rules.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                    <span class="menu-text">编码规则设置</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="content">
+
+            <!-- 统计卡片 -->
+            <div class="stat-cards">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div>
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">生效中</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    </div>
+                    <div>
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">变更中</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    </div>
+                    <div>
+                        <div class="stat-value">28</div>
+                        <div class="stat-label">历史累计</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #64748b 0%, #475569 100%);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    </div>
+                    <div>
+                        <div class="stat-value">5</div>
+                        <div class="stat-label">已终止</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 筛选标签 -->
+            <div class="filter-tabs">
+                <div class="filter-tab active" onclick="filterTab(this, 'all')">全部 <span class="count">43</span></div>
+                <div class="filter-tab" onclick="filterTab(this, 'active')">生效中 <span class="count">12</span></div>
+                <div class="filter-tab" onclick="filterTab(this, 'changing')">变更中 <span class="count">3</span></div>
+                <div class="filter-tab" onclick="filterTab(this, 'terminated')">已终止 <span class="count">5</span></div>
+            </div>
+
+            <!-- 列表卡片 -->
+            <div class="card">
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th style="width: 260px;">项目信息</th>
+                                <th style="width: 100px;">项目经理</th>
+                                <th style="width: 80px;">等级</th>
+                                <th style="width: 90px;">金额</th>
+                                <th style="width: 90px;">状态</th>
+                                <th style="width: 100px;">生效日期</th>
+                                <th style="width: 150px;">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- 生效中 -->
+                            <tr>
+                                <td>
+                                    <div class="table-project-cell">
+                                        <div class="project-avatar">某</div>
+                                        <div class="project-info">
+                                            <div class="project-name">某油田智能化改造项目</div>
+                                            <div class="project-meta">
+                                                <code style="background: var(--bg-hover); padding: 1px 4px; border-radius: 3px;">ZY-JSGC-2026-001</code>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="manager-cell">
+                                        <div class="manager-avatar-sm">李</div>
+                                        <span>李明</span>
+                                    </div>
+                                </td>
+                                <td><span class="status-tag danger" style="font-size: 11px;">A级</span></td>
+                                <td style="font-weight: 600;">¥1,580万</td>
+                                <td><span class="status-badge success">● 生效中</span></td>
+                                <td style="font-size: 12px; color: var(--text-regular);">2026-05-30</td>
+                                <td>
+                                    <button class="action-btn secondary" onclick="viewDetail(1)">详情</button>
+                                    <button class="action-btn warning" onclick="openChange(1)">变更</button>
+                                    <button class="action-btn danger" onclick="openTerminate(1)">终止</button>
+                                </td>
+                            </tr>
+                            <!-- 变更中 -->
+                            <tr style="background: #fffbeb;">
+                                <td>
+                                    <div class="table-project-cell">
+                                        <div class="project-avatar" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">某</div>
+                                        <div class="project-info">
+                                            <div class="project-name">某供应链平台项目</div>
+                                            <div class="project-meta">
+                                                <code style="background: var(--bg-hover); padding: 1px 4px; border-radius: 3px;">DF-JSFW-2026-015</code>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="manager-cell">
+                                        <div class="manager-avatar-sm" style="background: linear-gradient(135deg: #4facfe 0%, #00f2fe 100%);">王</div>
+                                        <span style="text-decoration: line-through; color: var(--text-regular);">王强</span>
+                                        <span style="color: #f59e0b;">→</span>
+                                        <span style="color: #10b981;">赵磊</span>
+                                    </div>
+                                </td>
+                                <td><span class="status-tag warning" style="font-size: 11px;">B级</span></td>
+                                <td style="font-weight: 600;">¥320万</td>
+                                <td><span class="status-badge warning">● 变更中</span></td>
+                                <td style="font-size: 12px; color: var(--text-regular);">2026-05-25</td>
+                                <td>
+                                    <button class="action-btn secondary" onclick="viewDetail(2)">详情</button>
+                                    <button class="action-btn warning" onclick="cancelChange(2)">撤销</button>
+                                </td>
+                            </tr>
+                            <!-- 已终止 -->
+                            <tr style="opacity: 0.6;">
+                                <td>
+                                    <div class="table-project-cell">
+                                        <div class="project-avatar" style="background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);">某</div>
+                                        <div class="project-info">
+                                            <div class="project-name">某旧系统升级项目</div>
+                                            <div class="project-meta">
+                                                <code style="background: var(--bg-hover); padding: 1px 4px; border-radius: 3px;">ZY-JSKF-2025-008</code>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="manager-cell">
+                                        <div class="manager-avatar-sm" style="background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);">陈</div>
+                                        <span>陈伟</span>
+                                    </div>
+                                </td>
+                                <td><span class="status-tag" style="font-size: 11px; background: var(--bg-hover); color: var(--text-regular);">C级</span></td>
+                                <td style="font-weight: 600;">¥180万</td>
+                                <td><span class="status-badge danger">● 已终止</span></td>
+                                <td style="font-size: 12px; color: var(--text-regular);">2025-08-15</td>
+                                <td>
+                                    <button class="action-btn secondary" onclick="viewDetail(3)">详情</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination">
+                    <span style="color: var(--text-regular); font-size: 13px;">共 43 条</span>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="page-btn" disabled>&lt;</button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn">2</button>
+                        <button class="page-btn">3</button>
+                        <button class="page-btn">4</button>
+                        <button class="page-btn">&gt;</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 详情弹窗 -->
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">任命详情</div>
+                <button class="modal-close" onclick="closeModal('detailModal')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="detail-section">
+                    <div class="detail-title">项目信息</div>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <div class="detail-label">项目编码</div>
+                            <div class="detail-value">ZY-JSGC-2026-001</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">项目等级</div>
+                            <div class="detail-value"><span class="status-tag danger" style="font-size: 11px;">A级</span></div>
+                        </div>
+                        <div class="detail-item" style="grid-column: span 2;">
+                            <div class="detail-label">项目名称</div>
+                            <div class="detail-value">某油田智能化改造项目</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">合同金额</div>
+                            <div class="detail-value amount">¥1,580万</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">建设单位</div>
+                            <div class="detail-value">某石油公司</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <div class="detail-title">项目经理信息</div>
+                    <div class="manager-card">
+                        <div class="manager-card-avatar">李</div>
+                        <div class="manager-card-info">
+                            <div class="manager-card-name">李明</div>
+                            <div class="manager-card-meta">高级项目经理 · 8年经验 · 当前负责2个项目</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <div class="detail-title">任命信息</div>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <div class="detail-label">任命期限</div>
+                            <div class="detail-value">项目全周期</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">联系电话</div>
+                            <div class="detail-value">138-0000-1234</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">生效日期</div>
+                            <div class="detail-value">2026-05-30</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">当前状态</div>
+                            <div class="detail-value"><span class="status-badge success">● 生效中</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <div class="detail-title">历史记录</div>
+                    <div style="font-size: 13px; color: var(--text-regular);">
+                        <div style="padding: 8px 0; border-bottom: 1px solid var(--border);">
+                            <span style="color: var(--text-primary);">2026-05-30</span> 任命生效（审批通过）
+                        </div>
+                        <div style="padding: 8px 0;">
+                            <span style="color: var(--text-primary);">2026-05-28</span> 提交任命申请
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-default" onclick="closeModal('detailModal')">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 变更弹窗 -->
+    <div class="modal-overlay" id="changeModal">
+        <div class="modal-content" style="width: 650px;">
+            <div class="modal-header">
+                <div class="modal-title">变更项目经理</div>
+                <button class="modal-close" onclick="closeModal('changeModal')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="detail-section">
+                    <div class="detail-title">项目信息</div>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <div class="detail-label">项目编码</div>
+                            <div class="detail-value">ZY-JSGC-2026-001</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">项目等级</div>
+                            <div class="detail-value"><span class="status-tag danger" style="font-size: 11px;">A级</span></div>
+                        </div>
+                        <div class="detail-item" style="grid-column: span 2;">
+                            <div class="detail-label">项目名称</div>
+                            <div class="detail-value">某油田智能化改造项目</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="change-section">
+                    <div class="change-title">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                        变更项目经理
+                    </div>
+                    <div class="change-arrow">
+                        <div class="change-from">
+                            <div class="change-label">原项目经理</div>
+                            <div class="manager-select-card">
+                                <div class="manager-avatar-sm">李</div>
+                                <div class="manager-select-text">李明</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; color: #f59e0b; font-size: 20px;">→</div>
+                        <div class="change-to">
+                            <div class="change-label">新项目经理</div>
+                            <div class="manager-select-card" onclick="selectNewManager()">
+                                <div class="manager-avatar-sm" style="background: var(--border);">?</div>
+                                <div class="manager-select-text" style="color: var(--primary);">点击选择新项目经理</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 16px;">
+                    <label class="form-label">变更原因</label>
+                    <textarea class="form-textarea" rows="2" placeholder="请输入变更原因..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-default" onclick="closeModal('changeModal')">取消</button>
+                <button class="btn btn-warning" style="background: #f59e0b; color: white;" onclick="submitChange()">提交变更</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 终止弹窗 -->
+    <div class="modal-overlay" id="terminateModal">
+        <div class="modal-content" style="width: 500px;">
+            <div class="modal-header" style="background: #fef2f2;">
+                <div class="modal-title" style="color: #dc2626;">终止任命</div>
+                <button class="modal-close" onclick="closeModal('terminateModal')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div style="background: #fef2f2; border: 1px solid #fca5a5; border-radius: var(--radius-md); padding: 16px; margin-bottom: 20px; text-align: center;">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="1.5" style="margin-bottom: 12px;">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                        <line x1="12" y1="9" x2="12" y2="13"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                    <div style="font-size: 15px; font-weight: 600; color: #991b1b; margin-bottom: 4px;">确认要终止此任命吗？</div>
+                    <div style="font-size: 13px; color: #b91c1c;">终止后，该项目经理将不再负责此项目</div>
+                </div>
+
+                <div style="background: var(--bg-base); padding: 16px; border-radius: var(--radius-md); margin-bottom: 16px;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                        <div class="project-avatar">某</div>
+                        <div>
+                            <div style="font-weight: 500;">某油田智能化改造项目</div>
+                            <div style="font-size: 12px; color: var(--text-regular);">项目经理：李明</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="form-label required">终止原因</label>
+                    <textarea class="form-textarea" rows="3" placeholder="请选择或输入终止原因..."></textarea>
+                </div>
+
+                <div style="margin-top: 12px;">
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                        <input type="checkbox" id="notifyCheck">
+                        <span style="font-size: 13px;">通知原项目经理</span>
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-default" onclick="closeModal('terminateModal')">取消</button>
+                <button class="btn btn-danger" style="background: #dc2626; color: white;" onclick="confirmTerminate()">确认终止</button>
+            </div>
+        </div>
+        </main>
+    </div>
+
+    <script src="../js/common.js"></script>
+    <script>
+        function filterTab(element, type) {
+            document.querySelectorAll('.filter-tab').forEach(tab => tab.classList.remove('active'));
+            element.classList.add('active');
+            Message.info('已切换筛选：' + type);
+        }
+
+        function viewDetail(id) {
+            document.getElementById('detailModal').classList.add('active');
+        }
+
+        function openChange(id) {
+            document.getElementById('changeModal').classList.add('active');
+        }
+
+        function openTerminate(id) {
+            document.getElementById('terminateModal').classList.add('active');
+        }
+
+        function selectNewManager() {
+            Message.info('请在弹出的列表中选择新项目经理');
+            // 这里可以打开项目经理选择列表
+        }
+
+        function submitChange() {
+            Message.success('变更申请已提交，等待审批');
+            closeModal('changeModal');
+        }
+
+        function cancelChange(id) {
+            if (confirm('确定要撤销此变更吗？')) {
+                Message.success('变更已撤销');
+            }
+        }
+
+        function confirmTerminate() {
+            const opinion = document.querySelector('#terminateModal textarea').value;
+            if (!opinion) {
+                alert('请填写终止原因');
+                return;
+            }
+            Message.success('任命已终止');
+            closeModal('terminateModal');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // 点击外部关闭弹窗
+        document.querySelectorAll('.modal-overlay').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

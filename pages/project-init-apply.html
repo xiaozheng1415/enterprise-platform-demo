@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>立项申请 - 企项一体化管控平台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/common.css">
+</head>
+<body>
+    <header class="header">
+            <div class="header-left">
+                <a href="../index.html" class="logo">
+                    <div class="logo-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                    </div>
+                    <span class="logo-text">企项一体化管控平台</span>
+                </a>
+                <nav class="header-nav">
+                    <a href="../index.html" class="nav-item">工作台</a>
+                    <a href="project-list.html" class="nav-item">项目管理</a>
+                    <a href="resource-config.html" class="nav-item">资源中心</a>
+                    <a href="dashboard.html" class="nav-item">数据看板</a>
+                </nav>
+            </div>
+            <div class="header-right">
+                <div class="header-icon-btn" title="搜索">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </div>
+                <div class="header-icon-btn" title="消息">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    <span class="dot"></span>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar">张</div>
+                    <span class="user-name">张经理</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-placeholder)"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+            </div>
+        </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="menu-section">
+                <div class="menu-group-title">项目启动与策划</div>
+                
+                <div class="menu-item has-submenu expanded active" data-menu="project-init">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    <span class="menu-text">项目立项</span>
+                    <span class="menu-badge danger">3</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu expanded">
+                    <a href="project-init-apply.html" class="submenu-item active">立项申请</a>
+                    <a href="project-init-approval.html" class="submenu-item">立项审批 <span class="menu-badge danger">2</span></a>
+                    <a href="project-init-list.html" class="submenu-item">立项台账</a>
+                </div>
+
+                <div class="menu-item has-submenu  " data-menu="resource">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span class="menu-text">资源配置</span>
+                    <span class="menu-badge warning">3</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu ">
+                    <a href="resource-config.html" class="submenu-item">待配置项目</a>
+                    <a href="resource-configured.html" class="submenu-item">已配置项目</a>
+                </div>
+
+                <div class="menu-item has-submenu  " data-menu="manager">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span class="menu-text">项目经理任命</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu ">
+                    <a href="manager-apply.html" class="submenu-item">任命申请</a>
+                    <a href="manager-approval.html" class="submenu-item">任命审批</a>
+                    <a href="manager-list.html" class="submenu-item">任命台账</a>
+                </div>
+
+                <div class="menu-item has-submenu  " data-menu="handover">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    <span class="menu-text">项目交底</span>
+                    <span class="menu-badge success">2</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu ">
+                    <a href="handover-contract.html" class="submenu-item">合同交底 <span class="menu-badge success">1</span></a>
+                    <a href="handover-project.html" class="submenu-item">项目交底 <span class="menu-badge success">1</span></a>
+                    <a href="handover-list.html" class="submenu-item">交底记录</a>
+                </div>
+
+                <div class="menu-item has-submenu  " data-menu="plan">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    <span class="menu-text">项目策划</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu ">
+                    <a href="plan-schedule.html" class="submenu-item">进度计划</a>
+                    <a href="plan-budget.html" class="submenu-item">成本预算</a>
+                    <a href="plan-risk.html" class="submenu-item" style="color:var(--text-placeholder)">风险控制 <span style="font-size:10px;background:var(--bg-hover);padding:1px 6px;border-radius:3px;color:var(--text-regular)">暂缓</span></a>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-group-title">项目执行</div>
+                <a href="project-execution.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span class="menu-text">项目执行</span>
+                </a>
+                <a href="progress-manage.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    <span class="menu-text">进度管理</span>
+                </a>
+                <a href="cost-manage.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    <span class="menu-text">成本管理</span>
+                </a>
+                <a href="quality-manage.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <span class="menu-text">质量管理</span>
+                </a>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-group-title">系统管理</div>
+                <a href="position-rules.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span class="menu-text">岗位配置规则</span>
+                </a>
+                <a href="code-rules.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                    <span class="menu-text">编码规则设置</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="content">
+
+            <!-- 【演示用】来源切换按钮 -->
+            <div id="demo-switcher" style="background: #FFF7E8; border: 1px dashed #FF8F1F; border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 16px; display: flex; align-items: center; gap: 12px;">
+                <span style="font-size: 12px; color: #FF8F1F; font-weight: 500;">【演示】切换来源：</span>
+                <button onclick="switchSource('direct')" class="btn btn-sm" id="btn-direct" style="background: white; border-color: var(--border);">直接新建</button>
+                <button onclick="switchSource('contract')" class="btn btn-sm" id="btn-contract" style="background: white; border-color: var(--border);">合同立项</button>
+                <button onclick="switchSource('opportunity')" class="btn btn-sm" id="btn-opportunity" style="background: white; border-color: var(--border);">商机立项</button>
+                <span style="font-size: 11px; color: var(--text-regular); margin-left: auto;">（开发时移除）</span>
+            </div>
+
+            <!-- 来源信息卡片（仅合同/商机跳转时显示） -->
+            <div id="source-info-card" style="display: none; background: var(--primary-light); border: 1px solid var(--primary); border-radius: var(--radius-lg); padding: 16px 20px; margin-bottom: 20px;">
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <div style="width: 48px; height: 48px; background: var(--primary); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+                        <svg id="source-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    </div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 4px;" id="source-title">📎 合同立项</div>
+                        <div style="color: var(--text-secondary); font-size: 13px;" id="source-desc">来源项目：中石化炼化技术咨询服务（HT-2026-001）</div>
+                    </div>
+                    <a href="#" id="source-link" style="color: var(--primary); font-size: 13px; font-weight: 500;">查看来源详情 →</a>
+                </div>
+            </div>
+
+            <!-- 立项流程说明 -->
+            <div style="background: linear-gradient(135deg, var(--primary-light) 0%, #fff 100%); border: 1px solid var(--primary); border-radius: var(--radius-lg); padding: 16px 20px; margin-bottom: 20px; display: flex; align-items: center; gap: 16px;">
+                <div style="width: 48px; height: 48px; background: var(--primary); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                </div>
+                <div style="flex: 1;">
+                    <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">📋 立项流程说明</div>
+                    <div style="color: var(--text-secondary); font-size: 13px; line-height: 1.6;">
+                        1. 填写立项申请表单 → 2. 提交后进入审批流程 → 3. 审批人审核（一般1-3个工作日）→ 4. 审批通过后自动进入资源配置 → 5. 完成ERP立项准备后项目正式启动
+                        <a href="#" onclick="showFlowDetail(); return false;" style="color: var(--primary); margin-left: 8px;">查看详细流程图</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 审批人提示 -->
+            <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 20px; display: flex; align-items: center; gap: 12px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <span style="color: var(--text-secondary); font-size: 13px;">提交后将发送至 <strong style="color: var(--text-primary);">部门经理</strong> 审批，可在 <a href="project-init-list.html" style="color: var(--primary); font-weight: 500;">立项台账</a> 中查看审批进度</span>
+            </div>
+
+            <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <span class="card-title-bar"></span>
+                            立项申请
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span id="progress-text" style="font-size: 13px; color: var(--text-regular);">已填 0/18 项必填</span>
+                            <div style="width: 120px; height: 6px; background: var(--bg-hover); border-radius: 3px; overflow: hidden;">
+                                <div id="progress-bar" style="width: 0%; height: 100%; background: var(--primary); border-radius: 3px; transition: width 0.3s;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <form id="form-立项申请">
+
+                            <!-- ========== 区块一：基本信息（默认展开） ========== -->
+                            <div class="form-section" id="section-basic">
+                                <div class="form-section-header" onclick="toggleSection('basic')">
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <span style="color: var(--primary); font-weight: 600;">①</span>
+                                        <span class="form-section-title">基本信息</span>
+                                        <span class="form-section-badge required">必填</span>
+                                    </div>
+                                    <svg class="section-arrow" id="arrow-basic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                                </div>
+                                <div class="form-section-body" id="body-basic">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label required">项目类型</label>
+                                            <select class="form-select" data-required>
+                                                <option value="">请选择</option>
+                                                <option value="JSGC">建设工程</option>
+                                                <option value="JSFW">技术服务</option>
+                                                <option value="WZCG">物资采购</option>
+                                                <option value="JSZX">技术咨询</option>
+                                                <option value="JSKF">技术开发</option>
+                                                <option value="GCSJ">工程设计</option>
+                                                <option value="QT">其他</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label form-label-with-help required">
+                                                项目等级
+                                                <span class="help-icon" onclick="showFieldHelp('project-level')">?</span>
+                                            </label>
+                                            <select class="form-select" data-required id="project-level" onchange="onProjectLevelChange()">
+                                                <option value="">请选择</option>
+                                                <option value="A">A级 - 大型项目</option>
+                                                <option value="B">B级 - 中型项目</option>
+                                                <option value="C">C级 - 小型项目</option>
+                                            </select>
+                                            <!-- TODO: 项目等级差异化填报 - 待业务确认具体规则 -->
+                                            <small id="level-hint" style="color: var(--primary); font-size: 11px; margin-top: 4px; display: none;">
+                                                💡 不同等级填报要求不同，选择后将自动调整表单
+                                            </small>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label form-label-with-help required">
+                                                业主分类
+                                                <span class="help-icon" onclick="showFieldHelp('owner-type')">?</span>
+                                            </label>
+                                            <select class="form-select" data-required>
+                                                <option value="">请选择</option>
+                                                <option value="ZY">集团内</option>
+                                                <option value="GJ">局内</option>
+                                                <option value="SH">中石化</option>
+                                                <option value="GW">国家管网</option>
+                                                <option value="HY">中海油</option>
+                                                <option value="DF">地方</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label form-label-with-help required">
+                                                是否重点项目
+                                                <span class="help-icon" onclick="showFieldHelp('key-project')">?</span>
+                                            </label>
+                                            <select class="form-select" data-required>
+                                                <option value="">请选择</option>
+                                                <option value="ZD">重点项目</option>
+                                                <option value="FZD">非重点项目</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label required">合同归属年份</label>
+                                            <input type="number" class="form-input" placeholder="如：2026" min="2020" max="2099" value="2026" data-required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label form-label-with-help required">
+                                                四智业务分类
+                                                <span class="help-icon" onclick="showFieldHelp('sizhi-type')">?</span>
+                                            </label>
+                                            <select class="form-select" data-required>
+                                                <option value="">请选择</option>
+                                                <option value="ZNKZ">智能控制</option>
+                                                <option value="ZNJZ">智能建造</option>
+                                                <option value="ZHYY">智慧运营</option>
+                                                <option value="ZHZH">智慧协同</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group" style="flex: 1;">
+                                            <label class="form-label required">项目全称</label>
+                                            <input type="text" class="form-input" placeholder="请输入项目完整名称" data-required>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ========== 区块二：金额与单位（默认展开） ========== -->
+                            <div class="form-section" id="section-amount">
+                                <div class="form-section-header" onclick="toggleSection('amount')">
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <span style="color: var(--primary); font-weight: 600;">②</span>
+                                        <span class="form-section-title">金额与单位</span>
+                                        <span class="form-section-badge required">必填</span>
+                                    </div>
+                                    <svg class="section-arrow" id="arrow-amount" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                                </div>
+                                <div class="form-section-body" id="body-amount">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label required">币种</label>
+                                            <select class="form-select" data-required>
+                                                <option value="CNY" selected>人民币</option>
+                                                <option value="USD">美元</option>
+                                                <option value="EUR">欧元</option>
+                                                <option value="GBP">英镑</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">投标金额（万元）</label>
+                                            <input type="text" class="form-input" placeholder="选填">
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label required">中标金额（万元）</label>
+                                            <input type="text" class="form-input" placeholder="请输入中标金额" data-required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label required">建设单位</label>
+                                            <input type="text" class="form-input" placeholder="请输入建设单位" data-required>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label required">参建部门</label>
+                                            <input type="text" class="form-input" placeholder="请输入参建部门" data-required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label required">业主名称</label>
+                                            <input type="text" class="form-input" placeholder="请输入业主单位全称" data-required>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ========== 区块三：地点与人员（默认展开） ========== -->
+                            <div class="form-section" id="section-location">
+                                <div class="form-section-header" onclick="toggleSection('location')">
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <span style="color: var(--primary); font-weight: 600;">③</span>
+                                        <span class="form-section-title">地点与人员</span>
+                                        <span class="form-section-badge required">必填</span>
+                                    </div>
+                                    <svg class="section-arrow" id="arrow-location" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                                </div>
+                                <div class="form-section-body" id="body-location">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label required">国内/国外项目</label>
+                                            <select class="form-select" data-required id="domestic-select" onchange="toggleLocationFields()">
+                                                <option value="domestic" selected>国内</option>
+                                                <option value="overseas">国外</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label form-label-with-help required">
+                                                所属区域
+                                                <span class="help-icon" onclick="showFieldHelp('region')">?</span>
+                                            </label>
+                                            <select class="form-select" data-required>
+                                                <option value="">请选择</option>
+                                                <option value="huabei">华北</option>
+                                                <option value="xibei">西北</option>
+                                                <option value="xinan">西南</option>
+                                                <option value="dongnan">东南</option>
+                                                <option value="international">国际</option>
+                                                <option value="group">集团</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <!-- 国内：省市区三级联动 -->
+                                    <div class="form-row-3" id="domestic-location">
+                                        <div class="form-group">
+                                            <label class="form-label required">履行地点-省</label>
+                                            <select class="form-select" data-required>
+                                                <option value="">请选择省份</option>
+                                                <option value="xinjiang">新疆维吾尔自治区</option>
+                                                <option value="beijing">北京市</option>
+                                                <option value="shanghai">上海市</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label required">履行地点-市</label>
+                                            <select class="form-select" data-required>
+                                                <option value="">请选择城市</option>
+                                                <option value="kelamayi">克拉玛依市</option>
+                                                <option value="urumqi">乌鲁木齐市</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label required">履行地点-区县</label>
+                                            <select class="form-select" data-required>
+                                                <option value="">请选择区县</option>
+                                                <option value="kelamayiqu">克拉玛依区</option>
+                                                <option value="baijiantan">白碱滩区</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <!-- 国外：国家输入 -->
+                                    <div class="form-row" id="overseas-location" style="display: none;">
+                                        <div class="form-group">
+                                            <label class="form-label required">所在国家</label>
+                                            <input type="text" class="form-input" placeholder="请输入国家名称" data-required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label required">所在城市</label>
+                                            <input type="text" class="form-input" placeholder="请输入城市名称" data-required>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label required">建议项目经理</label>
+                                            <select class="form-select" data-required>
+                                                <option value="">请选择</option>
+                                                <option value="zhangsan">张三</option>
+                                                <option value="lisi">李四</option>
+                                                <option value="wangwu">王五</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">项目管理员</label>
+                                            <select class="form-select">
+                                                <option value="">请选择（后续补充）</option>
+                                                <option value="zhangsan">张三</option>
+                                                <option value="lisi">李四</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label required">预计开工日期</label>
+                                            <input type="date" class="form-input" data-required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label required">预计完工日期</label>
+                                            <input type="date" class="form-input" data-required>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ========== 区块四：其他信息（默认折叠） ========== -->
+                            <div class="form-section" id="section-other">
+                                <div class="form-section-header" onclick="toggleSection('other')">
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <span style="color: var(--text-regular); font-weight: 600;">④</span>
+                                        <span class="form-section-title">其他信息</span>
+                                        <span class="form-section-badge optional">选填</span>
+                                    </div>
+                                    <svg class="section-arrow collapsed" id="arrow-other" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                                </div>
+                                <div class="form-section-body collapsed" id="body-other">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">项目编码</label>
+                                            <input type="text" class="form-input" placeholder="系统自动生成" readonly style="background: var(--bg-hover);">
+                                            <small style="color: var(--text-regular); font-size: 11px;">格式：业主分类-项目类型-是否重点-年份-流水号</small>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label required">合同平台编码</label>
+                                            <input type="text" class="form-input" placeholder="请输入合同平台编码" data-required>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">ERP编码</label>
+                                            <input type="text" class="form-input" placeholder="后续回填" readonly style="background: var(--bg-hover);">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">销售订单编码</label>
+                                            <input type="text" class="form-input" placeholder="后续回填" readonly style="background: var(--bg-hover);">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label required">项目概况</label>
+                                        <textarea class="form-textarea" placeholder="请输入项目背景、目标、范围描述" rows="4" data-required></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label required">项目资料</label>
+                                        <div style="border: 2px dashed var(--border); border-radius: var(--radius-md); padding: 32px; text-align: center; background: var(--bg-hover);">
+                                            <div style="font-size: 28px; margin-bottom: 8px;">📎</div>
+                                            <div style="color: var(--text-secondary); margin-bottom: 4px;">点击或拖拽文件到此处上传</div>
+                                            <div style="color: var(--text-regular); font-size: 12px;">支持 doc/docx/pdf/xls/xlsx/ppt/pptx/zip/rar 格式</div>
+                                            <div style="margin-top: 12px;">
+                                                <button type="button" class="btn btn-default btn-sm">选择文件</button>
+                                            </div>
+                                        </div>
+                                        <small style="color: var(--text-regular); font-size: 11px; margin-top: 8px; display: block;">
+                                            不同立项类型所需资料：<br>
+                                            • 合同立项：合同附件（自动同步）<br>
+                                            • 商机立项：业主委托书 + 立项申请<br>
+                                            • 直接立项：内部立项审批文件
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 按钮区域 -->
+                            <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border-light);">
+                                <button type="button" class="btn btn-default" onclick="history.back()">取消</button>
+                                <button type="button" class="btn btn-primary" onclick="saveDraft()">保存草稿</button>
+                                <button type="button" class="btn btn-success" onclick="submitApproval()">提交审批</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+        </main>
+        </main>
+    </div>
+
+    <script src="../js/common.js"></script>
+    <script>
+        // 来源配置
+        const sourceConfig = {
+            contract: {
+                title: '合同立项',
+                pageTitle: '合同立项 - 补充立项信息',
+                formTitle: '合同立项',
+                icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>',
+                desc: '来源项目：中石化炼化技术咨询服务（HT-2026-001）',
+                link: 'contract-detail.html?id=HT-2026-001',
+                // 预填数据
+                prefill: {
+                    source: 'contract',
+                    projectName: '中石化炼化技术咨询服务',
+                    amount: '180.00',
+                    customer: '中石化股份有限公司'
+                }
+            },
+            opportunity: {
+                title: '商机立项',
+                pageTitle: '商机立项 - 补充立项信息',
+                formTitle: '商机立项',
+                icon: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+                desc: '来源商机：智慧油田建设项目（SJ-2026-056）',
+                link: 'opportunity-detail.html?id=SJ-2026-056',
+                // 预填数据
+                prefill: {
+                    source: 'opportunity',
+                    projectName: '智慧油田建设项目',
+                    amount: '2580.00',
+                    customer: '新疆油田公司'
+                }
+            },
+            direct: {
+                title: '直接立项',
+                pageTitle: '新建立项申请',
+                formTitle: '直接立项',
+                icon: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+                desc: '',
+                link: null,
+                prefill: null
+            }
+        };
+
+        // 根据URL参数初始化页面
+        function initPageBySource() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const source = urlParams.get('source'); // contract | opportunity | direct
+
+            const sourceInfoCard = document.getElementById('source-info-card');
+
+            if (source && sourceConfig[source]) {
+                const config = sourceConfig[source];
+
+                // 如果是合同/商机跳转，显示来源信息卡片
+                if (source !== 'direct') {
+                    sourceInfoCard.style.display = 'block';
+                    document.getElementById('source-title').textContent = '📎 ' + config.title;
+                    document.getElementById('source-desc').textContent = config.desc;
+                    document.getElementById('source-icon').innerHTML = config.icon;
+
+                    if (config.link) {
+                        document.getElementById('source-link').href = config.link;
+                        document.getElementById('source-link').style.display = 'inline';
+                    } else {
+                        document.getElementById('source-link').style.display = 'none';
+                    }
+
+                    // 预填表单数据
+                    if (config.prefill) {
+                        prefillForm(config.prefill);
+                    }
+                } else {
+                    // 直接立项 - 隐藏来源卡片
+                    sourceInfoCard.style.display = 'none';
+                }
+            } else {
+                // 默认直接立项 - 隐藏来源卡片
+                sourceInfoCard.style.display = 'none';
+            }
+        }
+
+        // 预填表单数据
+        function prefillForm(data) {
+            // 项目全称
+            const projectNameInput = document.querySelector('input[placeholder="请输入项目完整名称"]');
+            if (projectNameInput && data.projectName) {
+                projectNameInput.value = data.projectName;
+            }
+            // 中标金额
+            const amountInput = document.querySelector('input[placeholder="请输入中标金额"]');
+            if (amountInput && data.amount) {
+                amountInput.value = data.amount;
+            }
+            // 业主名称
+            const customerInput = document.querySelector('input[placeholder="请输入业主单位全称"]');
+            if (customerInput && data.customer) {
+                customerInput.value = data.customer;
+            }
+        }
+
+        // 页面特定逻辑
+        document.addEventListener('DOMContentLoaded', () => {
+            initPageBySource();
+            updateDemoButtons();
+            updateProgress();
+            initProvinceSelect();
+            bindRealtimeValidation();
+
+            // 绑定城市下拉变化事件
+            const citySelect = document.querySelectorAll('#domestic-location select')[1];
+            if (citySelect) {
+                citySelect.addEventListener('change', onCityChange);
+            }
+        });
+
+        // 【演示用】切换来源
+        function switchSource(source) {
+            const url = new URL(window.location.href);
+            url.searchParams.set('source', source);
+            window.location.href = url.toString();
+        }
+
+        // 【演示用】更新按钮状态
+        function updateDemoButtons() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const currentSource = urlParams.get('source') || 'direct';
+
+            ['direct', 'contract', 'opportunity'].forEach(source => {
+                const btn = document.getElementById('btn-' + source);
+                if (btn) {
+                    if (source === currentSource) {
+                        btn.style.background = '#1677FF';
+                        btn.style.color = 'white';
+                        btn.style.borderColor = '#1677FF';
+                    } else {
+                        btn.style.background = 'white';
+                        btn.style.color = '';
+                        btn.style.borderColor = 'var(--border)';
+                    }
+                }
+            });
+        }
+
+        // ========== 折叠区块 ==========
+        function toggleSection(name) {
+            const body = document.getElementById('body-' + name);
+            const arrow = document.getElementById('arrow-' + name);
+            if (body.classList.contains('collapsed')) {
+                body.classList.remove('collapsed');
+                arrow.classList.remove('collapsed');
+            } else {
+                body.classList.add('collapsed');
+                arrow.classList.add('collapsed');
+            }
+        }
+
+        // ========== 国内/国外切换 ==========
+        function toggleLocationFields() {
+            const val = document.getElementById('domestic-select').value;
+            const domestic = document.getElementById('domestic-location');
+            const overseas = document.getElementById('overseas-location');
+            if (val === 'domestic') {
+                domestic.style.display = 'grid';
+                overseas.style.display = 'none';
+            } else {
+                domestic.style.display = 'none';
+                overseas.style.display = 'grid';
+            }
+            updateProgress();
+        }
+
+        // ========== 填写进度条 ==========
+        function updateProgress() {
+            const requiredFields = document.querySelectorAll('[data-required]');
+            let filled = 0;
+            let total = requiredFields.length;
+
+            requiredFields.forEach(field => {
+                // 跳过隐藏字段
+                const section = field.closest('.form-section-body');
+                if (section && section.classList.contains('collapsed')) return;
+                // 跳过隐藏的国内/国外字段
+                const row = field.closest('.form-row, .form-row-3');
+                if (row && row.style.display === 'none') return;
+
+                if (field.value && field.value.trim() !== '') {
+                    filled++;
+                }
+            });
+
+            const pct = total > 0 ? Math.round((filled / total) * 100) : 0;
+            document.getElementById('progress-bar').style.width = pct + '%';
+            document.getElementById('progress-text').textContent = '已填 ' + filled + '/' + total + ' 项必填';
+
+            // 进度条颜色
+            const bar = document.getElementById('progress-bar');
+            if (pct === 100) {
+                bar.style.background = 'var(--success)';
+            } else if (pct >= 60) {
+                bar.style.background = 'var(--primary)';
+            } else {
+                bar.style.background = 'var(--warning)';
+            }
+        }
+
+        // ========== 省市区级联数据 ==========
+        const regionData = {
+            'xinjiang': {
+                name: '新疆维吾尔自治区',
+                cities: {
+                    'kelamayi': { name: '克拉玛依市', districts: ['kelamayiqu', 'baijiantan', 'dushanzi', 'wuerhe'] },
+                    'urumqi': { name: '乌鲁木齐市', districts: ['tianshan', 'sayibake', 'xinshi', 'shuimogou', 'toutunhe', 'midong', 'dabancheng'] },
+                    'kashi': { name: '喀什地区', districts: ['kashishi', 'shufu', 'shule', 'yengisar'] }
+                }
+            },
+            'beijing': {
+                name: '北京市',
+                cities: {
+                    'beijing_city': { name: '北京市', districts: ['dongcheng', 'xicheng', 'chaoyang', 'haidian', 'fengtai', 'shijingshan', 'tongzhou', 'shunyi', 'fangshan', 'daxing'] }
+                }
+            },
+            'shanghai': {
+                name: '上海市',
+                cities: {
+                    'shanghai_city': { name: '上海市', districts: ['huangpu', 'xuhui', 'changning', 'jingan', 'putuo', 'hongkou', 'yangpu', 'pudong', 'minhang', 'baoshan'] }
+                }
+            },
+            'shandong': {
+                name: '山东省',
+                cities: {
+                    'jinan': { name: '济南市', districts: ['lixia', 'shizhong', 'huaiyin', 'tianqiao', 'licheng', 'changqing'] },
+                    'qingdao': { name: '青岛市', districts: ['shinan', 'shibei', 'sifang', 'licang', 'chengyang', 'huangdao', 'laoshan'] }
+                }
+            },
+            'guangdong': {
+                name: '广东省',
+                cities: {
+                    'guangzhou': { name: '广州市', districts: ['liwan', 'yuexiu', 'haizhu', 'tianhe', 'baiyun', 'huangpu', 'panyu'] },
+                    'shenzhen': { name: '深圳市', districts: ['luohu', 'futian', 'nanshan', 'baoan', 'longgang', 'yantian', 'longhua'] }
+                }
+            },
+            'sichuan': {
+                name: '四川省',
+                cities: {
+                    'chengdu': { name: '成都市', districts: ['jinjiang', 'qingyang', 'jinniu', 'wuhou', 'chenghua', 'longquanyi', 'xindu', 'wenjiang'] }
+                }
+            }
+        };
+
+        // 区县名称映射
+        const districtNames = {
+            'kelamayiqu': '克拉玛依区', 'baijiantan': '白碱滩区', 'dushanzi': '独山子区', 'wuerhe': '乌尔禾区',
+            'tianshan': '天山区', 'sayibake': '沙依巴克区', 'xinshi': '新市区', 'shuimogou': '水磨沟区', 'toutunhe': '头屯河区', 'midong': '米东区', 'dabancheng': '达坂城区',
+            'kashishi': '喀什市', 'shufu': '疏附县', 'shule': '疏勒县', 'yengisar': '英吉沙县',
+            'dongcheng': '东城区', 'xicheng': '西城区', 'chaoyang': '朝阳区', 'haidian': '海淀区', 'fengtai': '丰台区', 'shijingshan': '石景山区', 'tongzhou': '通州区', 'shunyi': '顺义区', 'fangshan': '房山区', 'daxing': '大兴区',
+            'huangpu': '黄浦区', 'xuhui': '徐汇区', 'changning': '长宁区', 'jingan': '静安区', 'putuo': '普陀区', 'hongkou': '虹口区', 'yangpu': '杨浦区', 'pudong': '浦东新区', 'minhang': '闵行区', 'baoshan': '宝山区',
+            'lixia': '历下区', 'shizhong': '市中区', 'huaiyin': '槐荫区', 'tianqiao': '天桥区', 'licheng': '历城区', 'changqing': '长清区',
+            'shinan': '市南区', 'shibei': '市北区', 'sifang': '四方区', 'licang': '李沧区', 'chengyang': '城阳区', 'huangdao': '黄岛区', 'laoshan': '崂山区',
+            'liwan': '荔湾区', 'yuexiu': '越秀区', 'haizhu': '海珠区', 'tianhe': '天河区', 'baiyun': '白云区', 'huangpu': '黄埔区', 'panyu': '番禺区',
+            'luohu': '罗湖区', 'futian': '福田区', 'nanshan': '南山区', 'baoan': '宝安区', 'longgang': '龙岗区', 'yantian': '盐田区', 'longhua': '龙华区',
+            'jinjiang': '锦江区', 'qingyang': '青羊区', 'jinniu': '金牛区', 'wuhou': '武侯区', 'chenghua': '成华区', 'longquanyi': '龙泉驿区', 'xindu': '新都区', 'wenjiang': '温江区'
+        };
+
+        // 初始化省份下拉（补充更多省份）
+        function initProvinceSelect() {
+            const provinceSelect = document.querySelector('#domestic-location select[data-required]');
+            if (!provinceSelect) return;
+            provinceSelect.innerHTML = '<option value="">请选择省份</option>';
+            Object.keys(regionData).forEach(key => {
+                const opt = document.createElement('option');
+                opt.value = key;
+                opt.textContent = regionData[key].name;
+                provinceSelect.appendChild(opt);
+            });
+            provinceSelect.addEventListener('change', onProvinceChange);
+        }
+
+        // 省份变化 → 加载城市
+        function onProvinceChange() {
+            const provinceKey = this.value;
+            const citySelect = document.querySelectorAll('#domestic-location select')[1];
+            const districtSelect = document.querySelectorAll('#domestic-location select')[2];
+
+            // 重置城市和区县
+            citySelect.innerHTML = '<option value="">请选择城市</option>';
+            districtSelect.innerHTML = '<option value="">请选择区县</option>';
+            clearFieldError(citySelect);
+            clearFieldError(districtSelect);
+
+            if (provinceKey && regionData[provinceKey]) {
+                const cities = regionData[provinceKey].cities;
+                Object.keys(cities).forEach(key => {
+                    const opt = document.createElement('option');
+                    opt.value = key;
+                    opt.textContent = cities[key].name;
+                    citySelect.appendChild(opt);
+                });
+            }
+            updateProgress();
+        }
+
+        // 城市变化 → 加载区县
+        function onCityChange() {
+            const provinceKey = document.querySelector('#domestic-location select').value;
+            const cityKey = this.value;
+            const districtSelect = document.querySelectorAll('#domestic-location select')[2];
+
+            districtSelect.innerHTML = '<option value="">请选择区县</option>';
+            clearFieldError(districtSelect);
+
+            if (provinceKey && cityKey && regionData[provinceKey] && regionData[provinceKey].cities[cityKey]) {
+                const districts = regionData[provinceKey].cities[cityKey].districts;
+                districts.forEach(key => {
+                    const opt = document.createElement('option');
+                    opt.value = key;
+                    opt.textContent = districtNames[key] || key;
+                    districtSelect.appendChild(opt);
+                });
+            }
+            updateProgress();
+        }
+
+        // ========== 字段校验规则 ==========
+        const validationRules = {
+            // 年份：2020-2099
+            '合同归属年份': {
+                validate: (val) => {
+                    if (!val) return '请输入合同归属年份';
+                    const year = parseInt(val);
+                    if (isNaN(year)) return '请输入有效的年份数字';
+                    if (year < 2020 || year > 2099) return '年份应在2020-2099之间';
+                    return '';
+                }
+            },
+            // 中标金额：正数，最多2位小数
+            '中标金额（万元）': {
+                validate: (val) => {
+                    if (!val) return '请输入中标金额';
+                    const num = parseFloat(val);
+                    if (isNaN(num)) return '请输入有效的金额数字';
+                    if (num <= 0) return '金额必须大于0';
+                    if (num > 999999) return '金额不能超过999999万';
+                    return '';
+                }
+            },
+            // 投标金额：选填，但如果填了要校验格式
+            '投标金额（万元）': {
+                validate: (val) => {
+                    if (!val) return ''; // 选填
+                    const num = parseFloat(val);
+                    if (isNaN(num)) return '请输入有效的金额数字';
+                    if (num <= 0) return '金额必须大于0';
+                    return '';
+                }
+            },
+            // 项目全称：至少2个字
+            '项目全称': {
+                validate: (val) => {
+                    if (!val) return '请输入项目全称';
+                    if (val.trim().length < 2) return '项目全称至少2个字';
+                    if (val.trim().length > 200) return '项目全称不能超过200个字';
+                    return '';
+                }
+            },
+            // 建设单位：至少2个字
+            '建设单位': {
+                validate: (val) => {
+                    if (!val) return '请输入建设单位';
+                    if (val.trim().length < 2) return '建设单位至少2个字';
+                    return '';
+                }
+            }
+        };
+
+        // 显示字段错误
+        function showFieldError(field, message) {
+            clearFieldError(field);
+            field.style.borderColor = 'var(--danger)';
+            const errorEl = document.createElement('small');
+            errorEl.className = 'field-error';
+            errorEl.style.cssText = 'color: var(--danger); font-size: 12px; margin-top: 4px; display: block;';
+            errorEl.textContent = message;
+            field.parentNode.appendChild(errorEl);
+        }
+
+        // 清除字段错误
+        function clearFieldError(field) {
+            field.style.borderColor = '';
+            const existing = field.parentNode.querySelector('.field-error');
+            if (existing) existing.remove();
+        }
+
+        // 实时校验单个字段
+        function validateField(field) {
+            const label = field.closest('.form-group')?.querySelector('.form-label')?.textContent?.replace('*', '').trim();
+            if (!label) return true;
+
+            const rule = validationRules[label];
+            if (!rule) return true;
+
+            const error = rule.validate(field.value);
+            if (error) {
+                showFieldError(field, error);
+                return false;
+            } else {
+                clearFieldError(field);
+                return true;
+            }
+        }
+
+        // 日期逻辑校验：完工日期 > 开工日期
+        function validateDateRange() {
+            const startDate = document.querySelector('input[type="date"]');
+            const endDate = document.querySelectorAll('input[type="date"]')[1];
+            if (!startDate || !endDate) return true;
+
+            if (startDate.value && endDate.value) {
+                if (new Date(endDate.value) <= new Date(startDate.value)) {
+                    showFieldError(endDate, '完工日期必须晚于开工日期');
+                    return false;
+                } else {
+                    clearFieldError(endDate);
+                }
+            }
+            return true;
+        }
+
+        // ========== 提交时统一校验 ==========
+        function validateAll() {
+            let firstError = null;
+            let isValid = true;
+            const errors = [];
+
+            // 1. 必填项检查
+            document.querySelectorAll('[data-required]').forEach(field => {
+                // 跳过隐藏字段
+                const section = field.closest('.form-section-body');
+                if (section && section.classList.contains('collapsed')) return;
+                const row = field.closest('.form-row, .form-row-3');
+                if (row && row.style.display === 'none') return;
+
+                if (!field.value || field.value.trim() === '') {
+                    const label = field.closest('.form-group')?.querySelector('.form-label')?.textContent?.replace('*', '').trim() || '该字段';
+                    showFieldError(field, '请填写' + label);
+                    if (!firstError) firstError = field;
+                    isValid = false;
+                } else {
+                    clearFieldError(field);
+                }
+            });
+
+            // 2. 规则校验
+            document.querySelectorAll('[data-required], input[placeholder="选填"]').forEach(field => {
+                const section = field.closest('.form-section-body');
+                if (section && section.classList.contains('collapsed')) return;
+                const row = field.closest('.form-row, .form-row-3');
+                if (row && row.style.display === 'none') return;
+
+                if (!validateField(field)) {
+                    if (!firstError) firstError = field;
+                    isValid = false;
+                }
+            });
+
+            // 3. 日期逻辑
+            if (!validateDateRange()) {
+                isValid = false;
+            }
+
+            // 4. 如果有错误，滚动到第一个错误字段
+            if (firstError) {
+                firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                firstError.focus();
+                Message.error('请检查表单中的错误项');
+            }
+
+            return isValid;
+        }
+
+        // ========== 实时校验绑定 ==========
+        function bindRealtimeValidation() {
+            // 年份校验
+            document.querySelectorAll('input[type="number"]').forEach(field => {
+                field.addEventListener('blur', () => validateField(field));
+            });
+
+            // 金额校验
+            document.querySelectorAll('input[placeholder*="金额"]').forEach(field => {
+                field.addEventListener('blur', () => validateField(field));
+            });
+
+            // 项目全称校验
+            document.querySelectorAll('input[placeholder*="项目完整名称"]').forEach(field => {
+                field.addEventListener('blur', () => validateField(field));
+            });
+
+            // 建设单位校验
+            document.querySelectorAll('input[placeholder*="建设单位"]').forEach(field => {
+                field.addEventListener('blur', () => validateField(field));
+            });
+
+            // 日期校验
+            document.querySelectorAll('input[type="date"]').forEach(field => {
+                field.addEventListener('change', validateDateRange);
+            });
+        }
+
+        // 监听所有必填字段变化
+        document.addEventListener('input', updateProgress);
+        document.addEventListener('change', updateProgress);
+
+        // ========== 项目等级差异化填报（TODO: 待业务确认具体规则）==========
+        function onProjectLevelChange() {
+            const level = document.getElementById('project-level').value;
+            const hint = document.getElementById('level-hint');
+
+            if (level) {
+                hint.style.display = 'block';
+                // TODO: 根据等级动态显示/隐藏字段
+                // A级：显示额外字段（里程碑、风险评估等）
+                // C级：隐藏部分字段（投标金额、四智业务分类等）
+                console.log('项目等级切换为：' + level + '，待实现差异化逻辑');
+            } else {
+                hint.style.display = 'none';
+            }
+        }
+
+        // ========== 字段解释说明 ==========
+        const fieldHelpData = {
+            'project-level': {
+                title: '项目等级说明',
+                content: `
+                    <h4>项目等级划分标准</h4>
+                    <p>项目等级根据<span class="highlight">项目金额、复杂度、战略重要性</span>等因素综合评定：</p>
+                    <ul>
+                        <li><strong>A级 - 大型项目：</strong>中标金额 ≥ 1000万元，或涉及多部门协作、技术复杂度高、对公司战略影响重大的项目</li>
+                        <li><strong>B级 - 中型项目：</strong>中标金额 100-1000万元，常规业务范围内的标准项目</li>
+                        <li><strong>C级 - 小型项目：</strong>中标金额 < 100万元，单一部门可独立完成的小型任务</li>
+                    </ul>
+                    <p style="color: var(--warning); margin-top: 12px;">💡 注：具体金额标准请以公司最新制度为准，此处为参考值。</p>
+                `
+            },
+            'key-project': {
+                title: '重点项目说明',
+                content: `
+                    <h4>重点项目判定标准</h4>
+                    <p>重点项目是指对公司具有<span class="highlight">战略意义、重大影响或示范作用</span>的项目，包括但不限于：</p>
+                    <ul>
+                        <li>涉及公司战略客户或新市场开拓的项目</li>
+                        <li>技术创新性强、具有行业示范效应的项目</li>
+                        <li>合同金额在公司年度排名前10%的项目</li>
+                        <li>集团或局级领导直接关注的项目</li>
+                        <li>涉及公司核心技术或知识产权的项目</li>
+                    </ul>
+                    <p style="color: var(--warning); margin-top: 12px;">💡 重点项目在资源配置、审批流程、考核激励等方面享有优先权。</p>
+                `
+            },
+            'sizhi-type': {
+                title: '四智业务分类说明',
+                content: `
+                    <h4>四智业务方向</h4>
+                    <p>"四智"是公司智能化业务的核心战略方向，包括：</p>
+                    <ul>
+                        <li><strong>智能控制：</strong>工业自动化控制系统、DCS/PLC系统、智能仪表等</li>
+                        <li><strong>智能建造：</strong>智慧工地、BIM应用、数字化施工管理等</li>
+                        <li><strong>智慧运营：</strong>生产运营管理系统、设备智能运维、能源管理等</li>
+                        <li><strong>智慧协同：</strong>企业协同平台、数据集成、供应链协同等</li>
+                    </ul>
+                    <p style="margin-top: 12px;">请根据项目主要内容选择对应的业务分类，如项目涉及多个方向，请选择<span class="highlight">最主要</span>的业务方向。</p>
+                `
+            },
+            'owner-type': {
+                title: '业主分类说明',
+                content: `
+                    <h4>业主（客户）分类</h4>
+                    <p>根据业主所属的行业体系和隶属关系进行分类：</p>
+                    <ul>
+                        <li><strong>集团内：</strong>中石油集团内部单位、关联企业</li>
+                        <li><strong>局内：</strong>局级单位及其下属机构</li>
+                        <li><strong>中石化：</strong>中国石化集团及其下属单位</li>
+                        <li><strong>国家管网：</strong>国家石油天然气管网集团</li>
+                        <li><strong>中海油：</strong>中国海洋石油集团及其下属单位</li>
+                        <li><strong>地方：</strong>地方政府、民营企业、其他行业客户</li>
+                    </ul>
+                    <p style="margin-top: 12px;">正确分类有助于<span class="highlight">统计分析和资源调配</span>。</p>
+                `
+            },
+            'region': {
+                title: '所属区域说明',
+                content: `
+                    <h4>区域划分标准</h4>
+                    <p>根据项目执行地所在地理区域进行划分：</p>
+                    <ul>
+                        <li><strong>华北：</strong>北京、天津、河北、山西、内蒙古</li>
+                        <li><strong>西北：</strong>新疆、甘肃、青海、宁夏、陕西</li>
+                        <li><strong>西南：</strong>四川、重庆、贵州、云南、西藏</li>
+                        <li><strong>东南：</strong>上海、江苏、浙江、安徽、福建、江西、山东</li>
+                        <li><strong>国际：</strong>境外项目（含港澳台）</li>
+                        <li><strong>集团：</strong>集团总部统一管理的项目</li>
+                    </ul>
+                    <p style="margin-top: 12px;">区域信息用于<span class="highlight">区域资源调配和业绩统计</span>。</p>
+                `
+            }
+        };
+
+        // 显示字段解释弹窗
+        function showFieldHelp(fieldKey) {
+            const data = fieldHelpData[fieldKey];
+            if (!data) return;
+
+            const modal = document.createElement('div');
+            modal.className = 'help-modal-overlay';
+            modal.onclick = (e) => {
+                if (e.target === modal) modal.remove();
+            };
+
+            modal.innerHTML = `
+                <div class="help-modal">
+                    <div class="help-modal-header">
+                        <div class="help-modal-title">${data.title}</div>
+                        <button class="help-modal-close" onclick="this.closest('.help-modal-overlay').remove()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                <line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="help-modal-body">
+                        ${data.content}
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(modal);
+        }
+
+        // 保存草稿
+        function saveDraft() {
+            Message.success('保存草稿成功');
+        }
+
+        // 提交审批
+        function submitApproval() {
+            // 先展开"其他信息"区块（因为里面有必填项）
+            const otherBody = document.getElementById('body-other');
+            if (otherBody && otherBody.classList.contains('collapsed')) {
+                toggleSection('other');
+            }
+
+            // 校验
+            if (!validateAll()) return;
+
+            // 校验通过
+            Message.success('提交审批成功');
+            
+            // 显示成功引导弹窗
+            setTimeout(() => {
+                showSubmitSuccessModal();
+            }, 800);
+        }
+
+        // 提交成功引导弹窗
+        function showSubmitSuccessModal() {
+            const modal = document.createElement('div');
+            modal.id = 'success-modal';
+            modal.innerHTML = `
+                <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; display: flex; align-items: center; justify-content: center;">
+                    <div style="background: white; border-radius: var(--radius-lg); width: 480px; max-width: 90%; box-shadow: var(--shadow-lg); overflow: hidden;">
+                        <div style="padding: 32px 32px 24px; text-align: center;">
+                            <div style="width: 64px; height: 64px; background: var(--success-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                            </div>
+                            <div style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px;">立项申请提交成功！</div>
+                            <div style="color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+                                您的申请已发送至 <strong>部门经理</strong> 审批<br>
+                                预计 <strong>1-3个工作日</strong> 完成审批
+                            </div>
+                        </div>
+                        <div style="background: var(--bg-hover); padding: 16px 24px;">
+                            <div style="font-size: 13px; color: var(--text-regular); margin-bottom: 12px;">下一步您可以：</div>
+                            <div style="display: flex; gap: 12px;">
+                                <a href="project-init-list.html" style="flex: 1; background: var(--primary); color: white; text-align: center; padding: 10px; border-radius: var(--radius-md); text-decoration: none; font-size: 14px;">
+                                    查看审批进度
+                                </a>
+                                <a href="../index.html" style="flex: 1; background: white; color: var(--text-primary); text-align: center; padding: 10px; border-radius: var(--radius-md); text-decoration: none; font-size: 14px; border: 1px solid var(--border);">
+                                    返回工作台
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // 显示流程详情
+        function showFlowDetail() {
+            const modal = document.createElement('div');
+            modal.id = 'flow-modal';
+            modal.innerHTML = `
+                <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; display: flex; align-items: center; justify-content: center;" onclick="if(event.target===this)closeFlowModal()">
+                    <div style="background: white; border-radius: var(--radius-lg); width: 800px; max-width: 95%; max-height: 90vh; overflow: auto; box-shadow: var(--shadow-lg);">
+                        <div style="padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between;">
+                            <div style="font-size: 16px; font-weight: 600;">项目立项完整流程</div>
+                            <button onclick="closeFlowModal()" style="background: none; border: none; cursor: pointer; padding: 4px;">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                            </button>
+                        </div>
+                        <div style="padding: 24px;">
+                            <div style="display: flex; flex-direction: column; gap: 0;">
+                                <div class="flow-step-item" style="display: flex; gap: 16px; padding: 16px; background: var(--primary-light); border-radius: var(--radius-md); border-left: 3px solid var(--primary);">
+                                    <div style="width: 32px; height: 32px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">1</div>
+                                    <div>
+                                        <div style="font-weight: 600; margin-bottom: 4px;">填写立项申请</div>
+                                        <div style="color: var(--text-secondary); font-size: 13px;">项目经理填写项目基本信息、金额、人员等，上传相关资料</div>
+                                        <div style="color: var(--primary); font-size: 12px; margin-top: 4px;">👤 负责人：项目经理 | ⏱️ 预计时间：30分钟</div>
+                                    </div>
+                                </div>
+                                <div style="width: 2px; height: 20px; background: var(--border); margin-left: 31px;"></div>
+                                <div class="flow-step-item" style="display: flex; gap: 16px; padding: 16px; background: var(--bg-hover); border-radius: var(--radius-md);">
+                                    <div style="width: 32px; height: 32px; background: var(--text-placeholder); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">2</div>
+                                    <div>
+                                        <div style="font-weight: 600; margin-bottom: 4px;">部门经理审批</div>
+                                        <div style="color: var(--text-secondary); font-size: 13px;">审核项目信息完整性、合规性，确认资源配置可行性</div>
+                                        <div style="color: var(--text-regular); font-size: 12px; margin-top: 4px;">👤 负责人：部门经理 | ⏱️ 预计时间：1-2个工作日</div>
+                                    </div>
+                                </div>
+                                <div style="width: 2px; height: 20px; background: var(--border); margin-left: 31px;"></div>
+                                <div class="flow-step-item" style="display: flex; gap: 16px; padding: 16px; background: var(--bg-hover); border-radius: var(--radius-md);">
+                                    <div style="width: 32px; height: 32px; background: var(--text-placeholder); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">3</div>
+                                    <div>
+                                        <div style="font-weight: 600; margin-bottom: 4px;">分管领导审批（A级项目）</div>
+                                        <div style="color: var(--text-secondary); font-size: 13px;">A级大型项目需分管领导审批，B/C级项目跳过此步骤</div>
+                                        <div style="color: var(--text-regular); font-size: 12px; margin-top: 4px;">👤 负责人：分管领导 | ⏱️ 预计时间：1个工作日</div>
+                                    </div>
+                                </div>
+                                <div style="width: 2px; height: 20px; background: var(--border); margin-left: 31px;"></div>
+                                <div class="flow-step-item" style="display: flex; gap: 16px; padding: 16px; background: var(--bg-hover); border-radius: var(--radius-md);">
+                                    <div style="width: 32px; height: 32px; background: var(--text-placeholder); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">4</div>
+                                    <div>
+                                        <div style="font-weight: 600; margin-bottom: 4px;">资源配置</div>
+                                        <div style="color: var(--text-secondary); font-size: 13px;">根据项目等级配置项目成员，检测资源冲突</div>
+                                        <div style="color: var(--text-regular); font-size: 12px; margin-top: 4px;">👤 负责人：项目经理/资源管理员 | ⏱️ 预计时间：2-3个工作日</div>
+                                    </div>
+                                </div>
+                                <div style="width: 2px; height: 20px; background: var(--border); margin-left: 31px;"></div>
+                                <div class="flow-step-item" style="display: flex; gap: 16px; padding: 16px; background: var(--bg-hover); border-radius: var(--radius-md);">
+                                    <div style="width: 32px; height: 32px; background: var(--text-placeholder); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">5</div>
+                                    <div>
+                                        <div style="font-weight: 600; margin-bottom: 4px;">项目经理任命</div>
+                                        <div style="color: var(--text-secondary); font-size: 13px;">正式任命项目经理，分配项目权限</div>
+                                        <div style="color: var(--text-regular); font-size: 12px; margin-top: 4px;">👤 负责人：部门经理 | ⏱️ 预计时间：1个工作日</div>
+                                    </div>
+                                </div>
+                                <div style="width: 2px; height: 20px; background: var(--border); margin-left: 31px;"></div>
+                                <div class="flow-step-item" style="display: flex; gap: 16px; padding: 16px; background: var(--bg-hover); border-radius: var(--radius-md);">
+                                    <div style="width: 32px; height: 32px; background: var(--text-placeholder); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">6</div>
+                                    <div>
+                                        <div style="font-weight: 600; margin-bottom: 4px;">ERP立项准备</div>
+                                        <div style="color: var(--text-secondary); font-size: 13px;">检查WBS、项目团队、项目参数等ERP立项条件</div>
+                                        <div style="color: var(--text-regular); font-size: 12px; margin-top: 4px;">👤 负责人：项目经理 | ⏱️ 预计时间：1-2个工作日</div>
+                                    </div>
+                                </div>
+                                <div style="width: 2px; height: 20px; background: var(--border); margin-left: 31px;"></div>
+                                <div class="flow-step-item" style="display: flex; gap: 16px; padding: 16px; background: var(--success-light); border-radius: var(--radius-md); border-left: 3px solid var(--success);">
+                                    <div style="width: 32px; height: 32px; background: var(--success); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">✓</div>
+                                    <div>
+                                        <div style="font-weight: 600; margin-bottom: 4px; color: var(--success);">项目正式启动</div>
+                                        <div style="color: var(--text-secondary); font-size: 13px;">ERP立项完成，项目进入执行阶段</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // 关闭流程弹窗
+        function closeFlowModal() {
+            const modal = document.getElementById('flow-modal');
+            if (modal) modal.remove();
+        }
+
+        // 切换引导显示
+        function toggleGuide() {
+            const guide = document.querySelector('.flow-guide-card');
+            if (guide.style.display === 'none') {
+                guide.style.display = 'flex';
+            } else {
+                guide.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

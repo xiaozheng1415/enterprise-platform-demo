@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>合同交底 - 企项一体化管控平台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/common.css">
+    <style>
+        .project-select-section {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border: 2px dashed #22c55e;
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            text-align: center;
+            margin-bottom: 24px;
+            transition: all 0.3s;
+        }
+        .project-select-section:hover {
+            border-color: #16a34a;
+            background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+        }
+        .project-select-section.has-project {
+            border-style: solid;
+            border-color: #10b981;
+            background: #f0fdf4;
+            text-align: left;
+            padding: 20px;
+        }
+        .project-select-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: #22c55e;
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .project-select-btn:hover {
+            background: #16a34a;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+        }
+        .project-info-card {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+        .project-info-item {
+            background: white;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid #bbf7d0;
+        }
+        .project-info-label {
+            font-size: 12px;
+            color: var(--text-regular);
+            margin-bottom: 4px;
+        }
+        .project-info-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .change-project-btn {
+            float: right;
+            padding: 6px 12px;
+            background: white;
+            border: 1px solid #10b981;
+            color: #059669;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .handover-section {
+            background: white;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            padding: 24px;
+            margin-top: 24px;
+        }
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 18px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        .participant-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .participant-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 13px;
+        }
+        .participant-tag .remove {
+            cursor: pointer;
+            opacity: 0.7;
+        }
+        .participant-tag .remove:hover {
+            opacity: 1;
+        }
+        .add-participant-btn {
+            padding: 6px 12px;
+            background: var(--bg-base);
+            border: 1px dashed var(--border);
+            border-radius: 20px;
+            font-size: 13px;
+            color: var(--text-regular);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .add-participant-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        /* 弹窗样式 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-content {
+            background: white;
+            border-radius: var(--radius-lg);
+            width: 700px;
+            max-height: 80vh;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: var(--bg-hover);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-body {
+            padding: 20px 24px;
+            max-height: 50vh;
+            overflow-y: auto;
+        }
+        .project-list-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .project-list-item:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+        .project-list-item.selected {
+            border-color: #10b981;
+            background: #f0fdf4;
+        }
+        .search-box {
+            width: 100%;
+            padding: 10px 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+        .modal-footer {
+            padding: 16px 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                </div>
+                <span class="logo-text">企项一体化管控平台</span>
+            </a>
+            <nav class="header-nav">
+                <a href="../index.html" class="nav-item">工作台</a>
+                <a href="project-list.html" class="nav-item">项目管理</a>
+                <a href="resource-config.html" class="nav-item">资源中心</a>
+                <a href="dashboard.html" class="nav-item">数据看板</a>
+            </nav>
+        </div>
+        <div class="header-right">
+            <div class="header-icon-btn" title="搜索">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <div class="header-icon-btn" title="消息">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                <span class="dot"></span>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar">张</div>
+                <span class="user-name">张经理</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="menu-section">
+                <div class="menu-group-title">项目启动与策划</div>
+                
+                <div class="menu-item has-submenu  " data-menu="project-init">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    <span class="menu-text">项目立项</span>
+                    <span class="menu-badge danger">3</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu ">
+                    <a href="project-init-apply.html" class="submenu-item">立项申请</a>
+                    <a href="project-init-approval.html" class="submenu-item">立项审批 <span class="menu-badge danger">2</span></a>
+                    <a href="project-init-list.html" class="submenu-item">立项台账</a>
+                </div>
+
+                <div class="menu-item has-submenu  " data-menu="resource">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span class="menu-text">资源配置</span>
+                    <span class="menu-badge warning">3</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu ">
+                    <a href="resource-config.html" class="submenu-item">待配置项目</a>
+                    <a href="resource-configured.html" class="submenu-item">已配置项目</a>
+                </div>
+
+                <div class="menu-item has-submenu  " data-menu="manager">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span class="menu-text">项目经理任命</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu ">
+                    <a href="manager-apply.html" class="submenu-item">任命申请</a>
+                    <a href="manager-approval.html" class="submenu-item">任命审批</a>
+                    <a href="manager-list.html" class="submenu-item">任命台账</a>
+                </div>
+
+                <div class="menu-item has-submenu expanded active" data-menu="handover">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    <span class="menu-text">项目交底</span>
+                    <span class="menu-badge success">2</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu expanded">
+                    <a href="handover-contract.html" class="submenu-item active">合同交底 <span class="menu-badge success">1</span></a>
+                    <a href="handover-project.html" class="submenu-item">项目交底 <span class="menu-badge success">1</span></a>
+                    <a href="handover-list.html" class="submenu-item">交底记录</a>
+                </div>
+
+                <div class="menu-item has-submenu  " data-menu="plan">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    <span class="menu-text">项目策划</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu ">
+                    <a href="plan-schedule.html" class="submenu-item">进度计划</a>
+                    <a href="plan-budget.html" class="submenu-item">成本预算</a>
+                    <a href="plan-risk.html" class="submenu-item" style="color:var(--text-placeholder)">风险控制 <span style="font-size:10px;background:var(--bg-hover);padding:1px 6px;border-radius:3px;color:var(--text-regular)">暂缓</span></a>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-group-title">项目执行</div>
+                <a href="project-execution.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span class="menu-text">项目执行</span>
+                </a>
+                <a href="progress-manage.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    <span class="menu-text">进度管理</span>
+                </a>
+                <a href="cost-manage.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    <span class="menu-text">成本管理</span>
+                </a>
+                <a href="quality-manage.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <span class="menu-text">质量管理</span>
+                </a>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-group-title">系统管理</div>
+                <a href="position-rules.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span class="menu-text">岗位配置规则</span>
+                </a>
+                <a href="code-rules.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                    <span class="menu-text">编码规则设置</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="content">
+
+            <!-- 项目选择区域 -->
+            <div class="project-select-section" id="projectSelectSection">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="1.5" style="margin-bottom: 12px;">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+                </svg>
+                <div style="font-size: 16px; font-weight: 500; color: var(--text-primary); margin-bottom: 8px;">选择要进行合同交底的项目</div>
+                <div style="font-size: 13px; color: var(--text-regular); margin-bottom: 20px;">从已立项通过的项目中选择，自动带入项目信息</div>
+                <button class="project-select-btn" onclick="openProjectModal()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    选择项目
+                </button>
+            </div>
+
+            <!-- 交底信息区域（默认隐藏） -->
+            <div class="handover-section" id="handoverSection" style="display: none;">
+                <div class="section-title">合同交底信息</div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label required">交底日期</label>
+                        <input type="date" class="form-input" id="handoverDate">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label required">交底地点</label>
+                        <input type="text" class="form-input" placeholder="请输入交底地点">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">交底内容</label>
+                    <textarea class="form-textarea" rows="4" placeholder="请输入合同交底的主要内容，包括合同条款、履约要求、风险点等..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">参与人员</label>
+                    <div class="participant-tags">
+                        <div class="participant-tag">
+                            <span>李明（项目经理）</span>
+                            <span class="remove" onclick="removeParticipant(this)">×</span>
+                        </div>
+                        <div class="participant-tag">
+                            <span>王强（技术负责人）</span>
+                            <span class="remove" onclick="removeParticipant(this)">×</span>
+                        </div>
+                        <button class="add-participant-btn" onclick="addParticipant()">+ 添加人员</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">备注</label>
+                    <textarea class="form-textarea" rows="2" placeholder="其他需要说明的事项..."></textarea>
+                </div>
+
+                <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px;">
+                    <button type="button" class="btn btn-default" onclick="history.back()">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="saveDraft()">保存草稿</button>
+                    <button type="button" class="btn btn-success" onclick="submitHandover()">提交交底</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 项目选择弹窗 -->
+    <div class="modal-overlay" id="projectModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">选择项目</div>
+                <button class="modal-close" onclick="closeModal('projectModal')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="text" class="search-box" placeholder="搜索项目编码或名称...">
+                <div id="projectList">
+                    <div class="project-list-item" onclick="selectProject(this, 'ZY-JSGC-2026-001', '某油田智能化改造项目', 'A级', '合同立项 · 建设工程', '1,580万')">
+                        <div style="flex: 1;">
+                            <div style="font-weight: 500; margin-bottom: 4px;">某油田智能化改造项目</div>
+                            <div style="font-size: 12px; color: var(--text-regular);">
+                                <code style="background: var(--bg-hover); padding: 2px 6px; border-radius: 4px;">ZY-JSGC-2026-001</code>
+                                <span style="margin-left: 8px;">A级 · 合同立项 · 建设工程</span>
+                            </div>
+                        </div>
+                        <div style="font-weight: 600; color: #059669;">¥1,580万</div>
+                    </div>
+                    <div class="project-list-item" onclick="selectProject(this, 'DF-JSFW-2026-015', '某供应链平台项目', 'B级', '商机立项 · 技术服务', '320万')">
+                        <div style="flex: 1;">
+                            <div style="font-weight: 500; margin-bottom: 4px;">某供应链平台项目</div>
+                            <div style="font-size: 12px; color: var(--text-regular);">
+                                <code style="background: var(--bg-hover); padding: 2px 6px; border-radius: 4px;">DF-JSFW-2026-015</code>
+                                <span style="margin-left: 8px;">B级 · 商机立项 · 技术服务</span>
+                            </div>
+                        </div>
+                        <div style="font-weight: 600; color: #059669;">¥320万</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-default" onclick="closeModal('projectModal')">取消</button>
+                <button class="btn btn-primary" onclick="confirmProject()">确定</button>
+            </div>
+        </div>
+        </main>
+    </div>
+
+    <script src="../js/common.js"></script>
+    <script>
+        let selectedProject = null;
+
+        // 设置默认日期为今天
+        document.getElementById('handoverDate').value = new Date().toISOString().split('T')[0];
+
+        function openProjectModal() {
+            document.getElementById('projectModal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function selectProject(element, code, name, level, type, amount) {
+            document.querySelectorAll('.project-list-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            selectedProject = { code, name, level, type, amount };
+        }
+
+        function confirmProject() {
+            if (!selectedProject) {
+                alert('请选择一个项目');
+                return;
+            }
+            closeModal('projectModal');
+            
+            // 更新项目选择区域为已选择状态
+            const section = document.getElementById('projectSelectSection');
+            section.classList.add('has-project');
+            section.innerHTML = `
+                <button class="change-project-btn" onclick="changeProject()">更换项目</button>
+                <div style="font-weight: 600; font-size: 16px; margin-bottom: 12px; color: #059669;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" style="vertical-align: middle; margin-right: 6px;"><polyline points="20 6 9 17 4 12"/></svg>
+                    已选择项目
+                </div>
+                <div class="project-info-card">
+                    <div class="project-info-item">
+                        <div class="project-info-label">项目编码</div>
+                        <div class="project-info-value">${selectedProject.code}</div>
+                    </div>
+                    <div class="project-info-item">
+                        <div class="project-info-label">项目名称</div>
+                        <div class="project-info-value">${selectedProject.name}</div>
+                    </div>
+                    <div class="project-info-item">
+                        <div class="project-info-label">项目等级</div>
+                        <div class="project-info-value">${selectedProject.level}</div>
+                    </div>
+                    <div class="project-info-item">
+                        <div class="project-info-label">合同金额</div>
+                        <div class="project-info-value" style="color: #059669;">¥${selectedProject.amount}</div>
+                    </div>
+                </div>
+                <div style="margin-top: 12px; font-size: 12px; color: var(--text-regular);">
+                    ${selectedProject.type}
+                </div>
+            `;
+            
+            // 显示交底信息区域
+            document.getElementById('handoverSection').style.display = 'block';
+        }
+
+        function changeProject() {
+            selectedProject = null;
+            document.getElementById('projectSelectSection').classList.remove('has-project');
+            document.getElementById('projectSelectSection').innerHTML = `
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="1.5" style="margin-bottom: 12px;">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+                </svg>
+                <div style="font-size: 16px; font-weight: 500; color: var(--text-primary); margin-bottom: 8px;">选择要进行合同交底的项目</div>
+                <div style="font-size: 13px; color: var(--text-regular); margin-bottom: 20px;">从已立项通过的项目中选择，自动带入项目信息</div>
+                <button class="project-select-btn" onclick="openProjectModal()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    选择项目
+                </button>
+            `;
+            document.getElementById('handoverSection').style.display = 'none';
+        }
+
+        function removeParticipant(element) {
+            element.parentElement.remove();
+        }
+
+        function addParticipant() {
+            Message.info('打开人员选择弹窗');
+        }
+
+        function saveDraft() {
+            Message.success('草稿保存成功');
+        }
+
+        function submitHandover() {
+            Message.success('合同交底提交成功');
+            setTimeout(() => {
+                window.location.href = 'handover-list.html';
+            }, 1500);
+        }
+
+        // 点击弹窗外部关闭
+        document.querySelectorAll('.modal-overlay').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

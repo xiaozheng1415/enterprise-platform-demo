@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人员配置 - 企项一体化平台</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1d2129;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .back-link {
+            color: #4e5969;
+            font-size: 14px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: #165dff;
+        }
+
+        .config-container {
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            gap: 20px;
+        }
+
+        .project-info-card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+            height: fit-content;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1d2129;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e5e6eb;
+        }
+
+        .info-item {
+            margin-bottom: 16px;
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: #86909c;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-size: 14px;
+            color: #1d2129;
+            font-weight: 500;
+        }
+
+        .info-value.code {
+            font-family: monospace;
+            background: #f2f3f5;
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .info-value.amount {
+            color: #f53f3f;
+            font-weight: 600;
+        }
+
+        .level-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .level-tag.danger {
+            background: #ffe4e0;
+            color: #f53f3f;
+        }
+
+        .level-tag.warning {
+            background: #fff7e6;
+            color: #ff7d00;
+        }
+
+        .level-tag.success {
+            background: #e8ffea;
+            color: #00b42a;
+        }
+
+        .progress-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e6eb;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .progress-title {
+            font-size: 13px;
+            color: #4e5969;
+        }
+
+        .progress-value {
+            font-size: 13px;
+            font-weight: 600;
+            color: #165dff;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e5e6eb;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #165dff, #4080ff);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .config-form-card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+        }
+
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e5e6eb;
+        }
+
+        .form-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1d2129;
+        }
+
+        .required-positions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .position-badge {
+            padding: 4px 12px;
+            background: #f2f3f5;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #4e5969;
+        }
+
+        .position-badge.required {
+            background: #e8f4ff;
+            color: #165dff;
+        }
+
+        .position-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .position-item {
+            display: grid;
+            grid-template-columns: 140px 1fr 200px;
+            gap: 16px;
+            align-items: center;
+            padding: 16px;
+            background: #fafbfc;
+            border-radius: 8px;
+            border: 1px solid #e5e6eb;
+        }
+
+        .position-item.filled {
+            background: #f6ffed;
+            border-color: #b7eb8f;
+        }
+
+        .position-name {
+            font-weight: 500;
+            color: #1d2129;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .position-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .position-icon.pm { background: #e8f4ff; color: #165dff; }
+        .position-icon.tech { background: #e8ffea; color: #00b42a; }
+        .position-icon.cost { background: #fff7e6; color: #ff7d00; }
+        .position-icon.quality { background: #ffe4e0; color: #f53f3f; }
+        .position-icon.safety { background: #f5f0ff; color: #722ed1; }
+
+        .position-desc {
+            font-size: 12px;
+            color: #86909c;
+            margin-top: 2px;
+        }
+
+        .person-select {
+            position: relative;
+        }
+
+        .person-select select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #d9d9d9;
+            border-radius: 6px;
+            font-size: 14px;
+            background: #fff;
+            cursor: pointer;
+            appearance: none;
+        }
+
+        .person-select::after {
+            content: '\f107';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #86909c;
+            pointer-events: none;
+        }
+
+        .person-select select:focus {
+            outline: none;
+            border-color: #165dff;
+        }
+
+        .person-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .person-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #165dff, #4080ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .person-details {
+            flex: 1;
+        }
+
+        .person-name {
+            font-weight: 500;
+            color: #1d2129;
+        }
+
+        .person-dept {
+            font-size: 12px;
+            color: #86909c;
+        }
+
+        .remove-btn {
+            padding: 4px 8px;
+            border: none;
+            background: transparent;
+            color: #86909c;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .remove-btn:hover {
+            background: #ffe4e0;
+            color: #f53f3f;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e6eb;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .btn-default {
+            background: #f2f3f5;
+            color: #4e5969;
+        }
+
+        .btn-default:hover {
+            background: #e5e6eb;
+        }
+
+        .btn-primary {
+            background: #165dff;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #4080ff;
+        }
+
+        .conflict-warning {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            background: #fff7e6;
+            border: 1px solid #ffd591;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            color: #ff7d00;
+            font-size: 13px;
+        }
+
+        .conflict-warning i {
+            font-size: 16px;
+        }
+
+        @media (max-width: 1200px) {
+            .config-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 侧边栏 -->
+    <aside class="sidebar">
+            <div class="menu-section">
+                <div class="menu-group-title">项目启动与策划</div>
+                
+                <div class="menu-item has-submenu  " data-menu="project-init">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    <span class="menu-text">项目立项</span>
+                    <span class="menu-badge danger">3</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu ">
+                    <a href="project-init-apply.html" class="submenu-item">立项申请</a>
+                    <a href="project-init-approval.html" class="submenu-item">立项审批 <span class="menu-badge danger">2</span></a>
+                    <a href="project-init-list.html" class="submenu-item">立项台账</a>
+                </div>
+
+                <div class="menu-item has-submenu expanded active" data-menu="resource">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span class="menu-text">资源配置</span>
+                    <span class="menu-badge warning">3</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu expanded">
+                    <a href="resource-config.html" class="submenu-item">待配置项目</a>
+                    <a href="resource-configured.html" class="submenu-item">已配置项目</a>
+                </div>
+
+                <div class="menu-item has-submenu  " data-menu="manager">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span class="menu-text">项目经理任命</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu ">
+                    <a href="manager-apply.html" class="submenu-item">任命申请</a>
+                    <a href="manager-approval.html" class="submenu-item">任命审批</a>
+                    <a href="manager-list.html" class="submenu-item">任命台账</a>
+                </div>
+
+                <div class="menu-item has-submenu  " data-menu="handover">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    <span class="menu-text">项目交底</span>
+                    <span class="menu-badge success">2</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu ">
+                    <a href="handover-contract.html" class="submenu-item">合同交底 <span class="menu-badge success">1</span></a>
+                    <a href="handover-project.html" class="submenu-item">项目交底 <span class="menu-badge success">1</span></a>
+                    <a href="handover-list.html" class="submenu-item">交底记录</a>
+                </div>
+
+                <div class="menu-item has-submenu  " data-menu="plan">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    <span class="menu-text">项目策划</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu ">
+                    <a href="plan-schedule.html" class="submenu-item">进度计划</a>
+                    <a href="plan-budget.html" class="submenu-item">成本预算</a>
+                    <a href="plan-risk.html" class="submenu-item" style="color:var(--text-placeholder)">风险控制 <span style="font-size:10px;background:var(--bg-hover);padding:1px 6px;border-radius:3px;color:var(--text-regular)">暂缓</span></a>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-group-title">项目执行</div>
+                <a href="project-execution.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span class="menu-text">项目执行</span>
+                </a>
+                <a href="progress-manage.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    <span class="menu-text">进度管理</span>
+                </a>
+                <a href="cost-manage.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    <span class="menu-text">成本管理</span>
+                </a>
+                <a href="quality-manage.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <span class="menu-text">质量管理</span>
+                </a>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-group-title">系统管理</div>
+                <a href="position-rules.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span class="menu-text">岗位配置规则</span>
+                </a>
+                <a href="code-rules.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                    <span class="menu-text">编码规则设置</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="content">
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <!-- 顶部导航 -->
+        <header class="top-header">
+            <div class="breadcrumb">
+                <a href="../index.html">首页</a>
+                <span class="separator">/</span>
+                <a href="resource-config.html">资源配置</a>
+                <span class="separator">/</span>
+                <span>人员配置</span>
+            </div>
+        </header>
+
+        <!-- 页面内容 -->
+        <div class="content-wrapper">
+            <div class="page-header">
+                <div class="page-title">
+                    <a href="resource-config.html" class="back-link">
+                        <i class="fas fa-arrow-left"></i>
+                        返回待配置项目
+                    </a>
+                    <span>人员配置</span>
+                </div>
+            </div>
+
+            <div class="config-container">
+                <!-- 项目信息卡片 -->
+                <div class="project-info-card">
+                    <div class="card-title">项目基本信息</div>
+                    
+                    <div class="info-item">
+                        <div class="info-label">项目编号</div>
+                        <div class="info-value code">ZY-JSGC-2026-001</div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-label">项目名称</div>
+                        <div class="info-value">某油田智能化改造项目</div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-label">项目级别</div>
+                        <div class="info-value">
+                            <span class="level-tag danger">A级项目</span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-label">立项来源</div>
+                        <div class="info-value">合同立项</div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-label">项目类型</div>
+                        <div class="info-value">建设工程</div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-label">项目金额</div>
+                        <div class="info-value amount">¥1,580.00万</div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-label">建设单位</div>
+                        <div class="info-value">某油田分公司</div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-label">计划工期</div>
+                        <div class="info-value">2026-06-01 至 2027-05-31</div>
+                    </div>
+
+                    <div class="progress-section">
+                        <div class="progress-header">
+                            <span class="progress-title">人员配置进度</span>
+                            <span class="progress-value">40%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 40%"></div>
+                        </div>
+                        <div style="margin-top: 8px; font-size: 12px; color: #86909c;">
+                            已配置 2/5 个岗位
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 配置表单卡片 -->
+                <div class="config-form-card">
+                    <div class="form-header">
+                        <div class="form-title">岗位人员配置</div>
+                        <div class="required-positions">
+                            <span class="position-badge required">需配置5个岗位</span>
+                            <span class="position-badge">A级项目标准</span>
+                        </div>
+                    </div>
+
+                    <div class="conflict-warning">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>检测到项目经理候选人 张伟 在同期有3个项目，可能存在资源冲突</span>
+                    </div>
+
+                    <div class="position-list">
+                        <!-- 项目经理 -->
+                        <div class="position-item filled">
+                            <div class="position-info">
+                                <div class="position-name">
+                                    <div class="position-icon pm">
+                                        <i class="fas fa-user-tie"></i>
+                                    </div>
+                                    <span>项目经理</span>
+                                </div>
+                                <div class="position-desc">全面负责项目管理</div>
+                            </div>
+                            <div class="person-info">
+                                <div class="person-avatar">张</div>
+                                <div class="person-details">
+                                    <div class="person-name">张伟</div>
+                                    <div class="person-dept">工程管理部 · 高级工程师</div>
+                                </div>
+                            </div>
+                            <button class="remove-btn">
+                                <i class="fas fa-times"></i> 移除
+                            </button>
+                        </div>
+
+                        <!-- 技术负责人 -->
+                        <div class="position-item filled">
+                            <div class="position-info">
+                                <div class="position-name">
+                                    <div class="position-icon tech">
+                                        <i class="fas fa-cogs"></i>
+                                    </div>
+                                    <span>技术负责人</span>
+                                </div>
+                                <div class="position-desc">负责技术方案与实施</div>
+                            </div>
+                            <div class="person-info">
+                                <div class="person-avatar">李</div>
+                                <div class="person-details">
+                                    <div class="person-name">李明</div>
+                                    <div class="person-dept">技术研发部 · 技术专家</div>
+                                </div>
+                            </div>
+                            <button class="remove-btn">
+                                <i class="fas fa-times"></i> 移除
+                            </button>
+                        </div>
+
+                        <!-- 造价工程师 -->
+                        <div class="position-item">
+                            <div class="position-info">
+                                <div class="position-name">
+                                    <div class="position-icon cost">
+                                        <i class="fas fa-calculator"></i>
+                                    </div>
+                                    <span>造价工程师</span>
+                                </div>
+                                <div class="position-desc">负责成本控制与核算</div>
+                            </div>
+                            <div class="person-select">
+                                <select>
+                                    <option value="">请选择造价工程师</option>
+                                    <option value="1">王芳 - 成本控制部</option>
+                                    <option value="2">赵强 - 成本控制部</option>
+                                    <option value="3">刘洋 - 成本控制部</option>
+                                </select>
+                            </div>
+                            <div></div>
+                        </div>
+
+                        <!-- 质量工程师 -->
+                        <div class="position-item">
+                            <div class="position-info">
+                                <div class="position-name">
+                                    <div class="position-icon quality">
+                                        <i class="fas fa-award"></i>
+                                    </div>
+                                    <span>质量工程师</span>
+                                </div>
+                                <div class="position-desc">负责质量监督与检查</div>
+                            </div>
+                            <div class="person-select">
+                                <select>
+                                    <option value="">请选择质量工程师</option>
+                                    <option value="1">陈静 - 质量管理部</option>
+                                    <option value="2">周磊 - 质量管理部</option>
+                                    <option value="3">吴霞 - 质量管理部</option>
+                                </select>
+                            </div>
+                            <div></div>
+                        </div>
+
+                        <!-- 安全工程师 -->
+                        <div class="position-item">
+                            <div class="position-info">
+                                <div class="position-name">
+                                    <div class="position-icon safety">
+                                        <i class="fas fa-shield-alt"></i>
+                                    </div>
+                                    <span>安全工程师</span>
+                                </div>
+                                <div class="position-desc">负责安全管理与监督</div>
+                            </div>
+                            <div class="person-select">
+                                <select>
+                                    <option value="">请选择安全工程师</option>
+                                    <option value="1">郑华 - 安全管理部</option>
+                                    <option value="2">孙涛 - 安全管理部</option>
+                                    <option value="3">杨丽 - 安全管理部</option>
+                                </select>
+                            </div>
+                            <div></div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="btn btn-default">取消</button>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-save"></i> 保存配置
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 人员选择变更处理
+            const selects = document.querySelectorAll('.person-select select');
+            selects.forEach(select => {
+                select.addEventListener('change', function() {
+                    const positionItem = this.closest('.position-item');
+                    if (this.value) {
+                        positionItem.classList.add('filled');
+                        // 这里可以添加显示人员信息的逻辑
+                    } else {
+                        positionItem.classList.remove('filled');
+                    }
+                    updateProgress();
+                });
+            });
+
+            // 移除按钮处理
+            const removeBtns = document.querySelectorAll('.remove-btn');
+            removeBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const positionItem = this.closest('.position-item');
+                    positionItem.classList.remove('filled');
+                    // 重置选择
+                    const select = positionItem.querySelector('select');
+                    if (select) {
+                        select.value = '';
+                    }
+                    updateProgress();
+                });
+            });
+
+            // 更新进度
+            function updateProgress() {
+                const total = document.querySelectorAll('.position-item').length;
+                const filled = document.querySelectorAll('.position-item.filled').length;
+                const percentage = Math.round((filled / total) * 100);
+                
+                document.querySelector('.progress-value').textContent = percentage + '%';
+                document.querySelector('.progress-fill').style.width = percentage + '%';
+                document.querySelector('.progress-section div:last-child').textContent = 
+                    `已配置 ${filled}/${total} 个岗位`;
+            }
+
+            // 保存按钮处理
+            document.querySelector('.btn-primary').addEventListener('click', function() {
+                const filled = document.querySelectorAll('.position-item.filled').length;
+                const total = document.querySelectorAll('.position-item').length;
+                
+                if (filled < total) {
+                    if (confirm(`还有 ${total - filled} 个岗位未配置，确定要保存吗？`)) {
+                        alert('配置已保存！');
+                        window.location.href = 'resource-config.html';
+                    }
+                } else {
+                    alert('配置已保存！');
+                    window.location.href = 'resource-config.html';
+                }
+            });
+
+            // 取消按钮处理
+            document.querySelector('.btn-default').addEventListener('click', function() {
+                if (confirm('确定要取消配置吗？未保存的更改将丢失。')) {
+                    window.location.href = 'resource-config.html';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

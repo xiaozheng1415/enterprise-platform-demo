@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>待配置项目 - 企项一体化管控平台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/common.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                </div>
+                <span class="logo-text">企项一体化管控平台</span>
+            </a>
+            <nav class="header-nav">
+                <a href="../index.html" class="nav-item">工作台</a>
+                <a href="project-list.html" class="nav-item">项目管理</a>
+                <a href="resource-config.html" class="nav-item active">资源中心</a>
+                <a href="dashboard.html" class="nav-item">数据看板</a>
+            </nav>
+        </div>
+        <div class="header-right">
+            <div class="header-icon-btn" title="搜索">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <div class="header-icon-btn" title="消息">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                <span class="dot"></span>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar">张</div>
+                <span class="user-name">张经理</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-placeholder)"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="menu-section">
+                <div class="menu-group-title">项目启动与策划</div>
+                
+                <div class="menu-item has-submenu  " data-menu="project-init">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    <span class="menu-text">项目立项</span>
+                    <span class="menu-badge danger">3</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu ">
+                    <a href="project-init-apply.html" class="submenu-item">立项申请</a>
+                    <a href="project-init-approval.html" class="submenu-item">立项审批 <span class="menu-badge danger">2</span></a>
+                    <a href="project-init-list.html" class="submenu-item">立项台账</a>
+                </div>
+
+                <div class="menu-item has-submenu expanded active" data-menu="resource">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span class="menu-text">资源配置</span>
+                    <span class="menu-badge warning">3</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu expanded">
+                    <a href="resource-config.html" class="submenu-item active">待配置项目</a>
+                    <a href="resource-configured.html" class="submenu-item">已配置项目</a>
+                </div>
+
+                <div class="menu-item has-submenu  " data-menu="manager">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span class="menu-text">项目经理任命</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu ">
+                    <a href="manager-apply.html" class="submenu-item">任命申请</a>
+                    <a href="manager-approval.html" class="submenu-item">任命审批</a>
+                    <a href="manager-list.html" class="submenu-item">任命台账</a>
+                </div>
+
+                <div class="menu-item has-submenu  " data-menu="handover">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    <span class="menu-text">项目交底</span>
+                    <span class="menu-badge success">2</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu ">
+                    <a href="handover-contract.html" class="submenu-item">合同交底 <span class="menu-badge success">1</span></a>
+                    <a href="handover-project.html" class="submenu-item">项目交底 <span class="menu-badge success">1</span></a>
+                    <a href="handover-list.html" class="submenu-item">交底记录</a>
+                </div>
+
+                <div class="menu-item has-submenu  " data-menu="plan">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    <span class="menu-text">项目策划</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu ">
+                    <a href="plan-schedule.html" class="submenu-item">进度计划</a>
+                    <a href="plan-budget.html" class="submenu-item">成本预算</a>
+                    <a href="plan-risk.html" class="submenu-item" style="color:var(--text-placeholder)">风险控制 <span style="font-size:10px;background:var(--bg-hover);padding:1px 6px;border-radius:3px;color:var(--text-regular)">暂缓</span></a>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-group-title">项目执行</div>
+                <a href="project-execution.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span class="menu-text">项目执行</span>
+                </a>
+                <a href="progress-manage.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    <span class="menu-text">进度管理</span>
+                </a>
+                <a href="cost-manage.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    <span class="menu-text">成本管理</span>
+                </a>
+                <a href="quality-manage.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <span class="menu-text">质量管理</span>
+                </a>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-group-title">系统管理</div>
+                <a href="position-rules.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span class="menu-text">岗位配置规则</span>
+                </a>
+                <a href="code-rules.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                    <span class="menu-text">编码规则设置</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="content">
+
+            <!-- 统计卡片 -->
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px;">
+                <div style="background: white; border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); display: flex; align-items: center; gap: 16px;">
+                    <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); display: flex; align-items: center; justify-content: center;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <div>
+                        <div style="font-size: 24px; font-weight: 700; color: var(--text-primary);">3</div>
+                        <div style="font-size: 13px; color: var(--text-regular);">待配置项目</div>
+                    </div>
+                </div>
+                <div style="background: white; border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); display: flex; align-items: center; gap: 16px;">
+                    <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); display: flex; align-items: center; justify-content: center;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+                    </div>
+                    <div>
+                        <div style="font-size: 24px; font-weight: 700; color: var(--text-primary);">12</div>
+                        <div style="font-size: 13px; color: var(--text-regular);">待分配人员</div>
+                    </div>
+                </div>
+                <div style="background: white; border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); display: flex; align-items: center; gap: 16px;">
+                    <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: linear-gradient(135deg, #10b981 0%, #059669 100%); display: flex; align-items: center; justify-content: center;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div>
+                        <div style="font-size: 24px; font-weight: 700; color: var(--text-primary);">8</div>
+                        <div style="font-size: 13px; color: var(--text-regular);">本周已配置</div>
+                    </div>
+                </div>
+                <div style="background: white; border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); display: flex; align-items: center; gap: 16px;">
+                    <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); display: flex; align-items: center; justify-content: center;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    </div>
+                    <div>
+                        <div style="font-size: 24px; font-weight: 700; color: var(--text-primary);">2</div>
+                        <div style="font-size: 13px; color: var(--text-regular);">资源冲突</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 搜索筛选 -->
+            <div class="card" style="margin-bottom: 20px;">
+                <div class="card-body">
+                    <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;">
+                        <div style="display: flex; flex-direction: column; gap: 4px;">
+                            <label style="font-size: 12px; color: var(--text-regular);">项目编码</label>
+                            <input type="text" id="search-code" class="form-input" placeholder="输入编码..." style="width: 150px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 4px;">
+                            <label style="font-size: 12px; color: var(--text-regular);">项目名称</label>
+                            <input type="text" id="search-name" class="form-input" placeholder="输入名称..." style="width: 180px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 4px;">
+                            <label style="font-size: 12px; color: var(--text-regular);">项目等级</label>
+                            <select id="level-filter" class="form-select" style="width: 100px;">
+                                <option value="">全部</option>
+                                <option value="A">A级</option>
+                                <option value="B">B级</option>
+                                <option value="C">C级</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="btn btn-primary">查询</button>
+                            <button class="btn btn-default">重置</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 项目列表 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <span class="card-title-bar"></span>
+                        待配置项目列表
+                        <span style="font-size: 13px; font-weight: normal; color: var(--text-regular); margin-left: 8px;">共 3 个项目</span>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="table" style="font-size: 13px;">
+                        <thead>
+                            <tr>
+                                <th style="width: 120px;">项目编码</th>
+                                <th style="width: 200px;">项目名称</th>
+                                <th style="width: 80px;">项目等级</th>
+                                <th style="width: 100px;">合同金额</th>
+                                <th style="width: 80px;">需配岗位</th>
+                                <th style="width: 80px;">已配岗位</th>
+                                <th style="width: 100px;">配置状态</th>
+                                <th style="width: 90px;">审批通过日</th>
+                                <th style="width: 100px;">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pending-tbody">
+                            <tr>
+                                <td><code style="background: var(--bg-hover); padding: 2px 6px; border-radius: 4px; font-size: 11px;">ZY-JSGC-2026-001</code></td>
+                                <td>
+                                    <div style="font-weight: 500; font-size: 13px;">某油田智能化改造项目</div>
+                                    <div style="font-size: 11px; color: var(--text-regular); margin-top: 2px;">合同立项 · 建设工程</div>
+                                </td>
+                                <td><span class="status-tag danger" style="font-size: 11px;">A级</span></td>
+                                <td style="font-weight: 500; font-size: 13px;">¥1,580万</td>
+                                <td style="font-size: 13px;">5个</td>
+                                <td style="font-size: 13px;">2个</td>
+                                <td><span class="status-tag processing" style="font-size: 11px;">配置中</span></td>
+                                <td style="font-size: 12px; color: var(--text-regular);">2026-05-28</td>
+                                <td>
+                                    <a href="resource-config-detail.html?id=1" class="action-btn-primary" style="padding: 4px 12px; font-size: 12px; text-decoration: none; display: inline-block;">配置人员</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><code style="background: var(--bg-hover); padding: 2px 6px; border-radius: 4px; font-size: 11px;">DF-JSFW-2026-015</code></td>
+                                <td>
+                                    <div style="font-weight: 500; font-size: 13px;">某供应链平台项目</div>
+                                    <div style="font-size: 11px; color: var(--text-regular); margin-top: 2px;">商机立项 · 技术服务</div>
+                                </td>
+                                <td><span class="status-tag warning" style="font-size: 11px;">B级</span></td>
+                                <td style="font-weight: 500; font-size: 13px;">¥320万</td>
+                                <td style="font-size: 13px;">3个</td>
+                                <td style="font-size: 13px;">0个</td>
+                                <td><span class="status-tag pending" style="font-size: 11px;">待配置</span></td>
+                                <td style="font-size: 12px; color: var(--text-regular);">2026-05-27</td>
+                                <td>
+                                    <a href="resource-config-detail.html?id=2" class="action-btn-primary" style="padding: 4px 12px; font-size: 12px; text-decoration: none; display: inline-block;">配置人员</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><code style="background: var(--bg-hover); padding: 2px 6px; border-radius: 4px; font-size: 11px;">SH-GCSJ-2026-008</code></td>
+                                <td>
+                                    <div style="font-weight: 500; font-size: 13px;">某数字化园区项目</div>
+                                    <div style="font-size: 11px; color: var(--text-regular); margin-top: 2px;">直接立项 · 工程设计</div>
+                                </td>
+                                <td><span class="status-tag warning" style="font-size: 11px;">B级</span></td>
+                                <td style="font-weight: 500; font-size: 13px;">¥560万</td>
+                                <td style="font-size: 13px;">3个</td>
+                                <td style="font-size: 13px;">0个</td>
+                                <td><span class="status-tag pending" style="font-size: 11px;">待配置</span></td>
+                                <td style="font-size: 12px; color: var(--text-regular);">2026-05-26</td>
+                                <td>
+                                    <a href="resource-config-detail.html?id=3" class="action-btn-primary" style="padding: 4px 12px; font-size: 12px; text-decoration: none; display: inline-block;">配置人员</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination">
+                    <span style="color: var(--text-regular); font-size: 13px;">共 3 条记录</span>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="page-btn" disabled>&lt;</button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn" disabled>&gt;</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+        </main>
+    </div>
+
+    <script src="../js/common.js"></script>
+    <script>
+        // 待配置项目数据
+        const pendingData = [
+            { code: 'ZY-JSGC-2026-001', name: '某油田智能化改造项目', source: '合同立项', type: '建设工程', level: 'A', amount: 1580, positions: 5, configured: 2, status: '配置中', date: '2026-05-28' },
+            { code: 'GJ-JSFW-2026-003', name: '某数字化园区项目', source: '商机立项', type: '技术服务', level: 'A', amount: 3200, positions: 6, configured: 0, status: '待配置', date: '2026-05-27' },
+            { code: 'SH-WZCG-2026-002', name: '某物资采购项目', source: '直接立项', type: '物资采购', level: 'B', amount: 280, positions: 3, configured: 1, status: '配置中', date: '2026-05-26' }
+        ];
+
+        // 渲染列表
+        function renderPendingList(data) {
+            const tbody = document.getElementById('pending-tbody');
+            if (!tbody) return;
+
+            if (!data || data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; padding: 40px; color: var(--text-placeholder);">暂无数据</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = data.map(p => `
+                <tr>
+                    <td><code style="background: var(--bg-hover); padding: 2px 6px; border-radius: 4px; font-size: 11px;">${p.code}</code></td>
+                    <td>
+                        <div style="font-weight: 500; font-size: 13px;">${p.name}</div>
+                        <div style="font-size: 11px; color: var(--text-regular); margin-top: 2px;">${p.source} · ${p.type}</div>
+                    </td>
+                    <td><span class="status-tag ${p.level === 'A' ? 'danger' : 'warning'}" style="font-size: 11px;">${p.level}级</span></td>
+                    <td style="font-weight: 500; font-size: 13px;">¥${p.amount}万</td>
+                    <td style="font-size: 13px;">${p.positions}个</td>
+                    <td style="font-size: 13px;">${p.configured}个</td>
+                    <td><span class="status-tag ${p.status === '待配置' ? 'pending' : 'processing'}" style="font-size: 11px;">${p.status}</span></td>
+                    <td style="font-size: 12px; color: var(--text-regular);">${p.date}</td>
+                    <td>
+                        <a href="resource-config-detail.html?id=${p.code}" class="action-btn-primary" style="padding: 4px 12px; font-size: 12px; text-decoration: none; display: inline-block;">配置人员</a>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // 筛选查询
+        function searchPending() {
+            const code = document.getElementById('search-code')?.value.trim().toLowerCase() || '';
+            const name = document.getElementById('search-name')?.value.trim().toLowerCase() || '';
+            const level = document.getElementById('level-filter')?.value || '';
+
+            if (!code && !name && !level) {
+                renderPendingList(pendingData);
+                return;
+            }
+
+            const filtered = pendingData.filter(p => {
+                if (code && !p.code.toLowerCase().includes(code)) return false;
+                if (name && !p.name.toLowerCase().includes(name)) return false;
+                if (level && p.level !== level) return false;
+                return true;
+            });
+
+            renderPendingList(filtered);
+        }
+
+        // 重置搜索
+        function resetSearch() {
+            const inputs = ['search-code', 'search-name', 'level-filter'];
+            inputs.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            renderPendingList(pendingData);
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPendingList(pendingData);
+
+            // 绑定查询按钮
+            const searchBtn = Array.from(document.querySelectorAll('.btn')).find(b => b.textContent.trim() === '查询');
+            if (searchBtn) searchBtn.addEventListener('click', searchPending);
+
+            // 绑定重置按钮
+            const resetBtn = Array.from(document.querySelectorAll('.btn')).find(b => b.textContent.trim() === '重置');
+            if (resetBtn) resetBtn.addEventListener('click', resetSearch);
+
+            // 回车搜索
+            ['search-code', 'search-name'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.addEventListener('keypress', e => {
+                    if (e.key === 'Enter') searchPending();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

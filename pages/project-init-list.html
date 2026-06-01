@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>立项台账 - 企项一体化管控平台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/common.css">
+</head>
+<body>
+    <header class="header">
+            <div class="header-left">
+                <a href="../index.html" class="logo">
+                    <div class="logo-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                    </div>
+                    <span class="logo-text">企项一体化管控平台</span>
+                </a>
+                <nav class="header-nav">
+                    <a href="../index.html" class="nav-item">工作台</a>
+                    <a href="project-list.html" class="nav-item">项目管理</a>
+                    <a href="resource-config.html" class="nav-item">资源中心</a>
+                    <a href="dashboard.html" class="nav-item">数据看板</a>
+                </nav>
+            </div>
+            <div class="header-right">
+                <div class="header-icon-btn" title="搜索">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </div>
+                <div class="header-icon-btn" title="消息" onclick="showMessageCenter()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    <span class="dot"></span>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar">张</div>
+                    <span class="user-name">张经理</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-placeholder)"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+            </div>
+        </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="menu-section">
+                <div class="menu-group-title">项目启动与策划</div>
+                
+                <div class="menu-item has-submenu expanded active" data-menu="project-init">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    <span class="menu-text">项目立项</span>
+                    <span class="menu-badge danger">3</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu expanded">
+                    <a href="project-init-apply.html" class="submenu-item">立项申请</a>
+                    <a href="project-init-approval.html" class="submenu-item">立项审批 <span class="menu-badge danger">2</span></a>
+                    <a href="project-init-list.html" class="submenu-item active">立项台账</a>
+                </div>
+
+                <div class="menu-item has-submenu  " data-menu="resource">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span class="menu-text">资源配置</span>
+                    <span class="menu-badge warning">3</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu ">
+                    <a href="resource-config.html" class="submenu-item">待配置项目</a>
+                    <a href="resource-configured.html" class="submenu-item">已配置项目</a>
+                </div>
+
+                <div class="menu-item has-submenu  " data-menu="manager">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span class="menu-text">项目经理任命</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu ">
+                    <a href="manager-apply.html" class="submenu-item">任命申请</a>
+                    <a href="manager-approval.html" class="submenu-item">任命审批</a>
+                    <a href="manager-list.html" class="submenu-item">任命台账</a>
+                </div>
+
+                <div class="menu-item has-submenu  " data-menu="handover">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    <span class="menu-text">项目交底</span>
+                    <span class="menu-badge success">2</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu ">
+                    <a href="handover-contract.html" class="submenu-item">合同交底 <span class="menu-badge success">1</span></a>
+                    <a href="handover-project.html" class="submenu-item">项目交底 <span class="menu-badge success">1</span></a>
+                    <a href="handover-list.html" class="submenu-item">交底记录</a>
+                </div>
+
+                <div class="menu-item has-submenu  " data-menu="plan">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    <span class="menu-text">项目策划</span>
+                    <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+                <div class="submenu ">
+                    <a href="plan-schedule.html" class="submenu-item">进度计划</a>
+                    <a href="plan-budget.html" class="submenu-item">成本预算</a>
+                    <a href="plan-risk.html" class="submenu-item" style="color:var(--text-placeholder)">风险控制 <span style="font-size:10px;background:var(--bg-hover);padding:1px 6px;border-radius:3px;color:var(--text-regular)">暂缓</span></a>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-group-title">项目执行</div>
+                <a href="project-execution.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span class="menu-text">项目执行</span>
+                </a>
+                <a href="progress-manage.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    <span class="menu-text">进度管理</span>
+                </a>
+                <a href="cost-manage.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    <span class="menu-text">成本管理</span>
+                </a>
+                <a href="quality-manage.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <span class="menu-text">质量管理</span>
+                </a>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-group-title">系统管理</div>
+                <a href="position-rules.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span class="menu-text">岗位配置规则</span>
+                </a>
+                <a href="code-rules.html" class="menu-item">
+                    <svg class="menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                    <span class="menu-text">编码规则设置</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="content">
+
+            <!-- 优化后的统计卡片 -->
+            <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 20px;">
+                <div style="background: white; border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); display: flex; align-items: center; gap: 16px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.boxShadow='var(--shadow-sm)'" onclick="quickFilterList('all')">
+                    <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); display: flex; align-items: center; justify-content: center;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    </div>
+                    <div>
+                        <div style="font-size: 24px; font-weight: 700; color: var(--text-primary);" id="stat-total-list">5</div>
+                        <div style="font-size: 13px; color: var(--text-regular);">全部立项</div>
+                    </div>
+                </div>
+                <div style="background: white; border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); display: flex; align-items: center; gap: 16px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.boxShadow='var(--shadow-sm)'" onclick="quickFilterList('pending')">
+                    <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); display: flex; align-items: center; justify-content: center;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <div>
+                        <div style="font-size: 24px; font-weight: 700; color: var(--text-primary);" id="stat-pending-list">2</div>
+                        <div style="font-size: 13px; color: var(--text-regular);">审批中</div>
+                    </div>
+                </div>
+                <div style="background: white; border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); display: flex; align-items: center; gap: 16px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.boxShadow='var(--shadow-sm)'" onclick="quickFilterList('approved')">
+                    <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: linear-gradient(135deg, #10b981 0%, #059669 100%); display: flex; align-items: center; justify-content: center;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div>
+                        <div style="font-size: 24px; font-weight: 700; color: var(--text-primary);" id="stat-approved-list">1</div>
+                        <div style="font-size: 13px; color: var(--text-regular);">已通过</div>
+                    </div>
+                </div>
+                <div style="background: white; border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); display: flex; align-items: center; gap: 16px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.boxShadow='var(--shadow-sm)'" onclick="quickFilterList('a-level')">
+                    <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); display: flex; align-items: center; justify-content: center;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <div>
+                        <div style="font-size: 24px; font-weight: 700; color: var(--text-primary);" id="stat-a-level-list">2</div>
+                        <div style="font-size: 13px; color: var(--text-regular);">A级项目</div>
+                    </div>
+                </div>
+                <div style="background: white; border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); display: flex; align-items: center; gap: 16px;">
+                    <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); display: flex; align-items: center; justify-content: center;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </div>
+                    <div>
+                        <div style="font-size: 24px; font-weight: 700; color: var(--text-primary);" id="stat-amount-list">4,353</div>
+                        <div style="font-size: 13px; color: var(--text-regular);">合同总额(万)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 快捷筛选标签 -->
+            <div style="margin-bottom: 16px; display: flex; gap: 8px; flex-wrap: wrap;" id="quick-filters-list">
+                <span style="font-size: 13px; color: var(--text-regular); line-height: 28px;">快捷筛选：</span>
+                <span class="filter-tag-list active" data-filter="all" onclick="setQuickFilterList(this, 'all')" style="padding: 4px 12px; border-radius: var(--radius-sm); font-size: 13px; cursor: pointer; background: var(--primary); color: white;">全部</span>
+                <span class="filter-tag-list" data-filter="pending" onclick="setQuickFilterList(this, 'pending')" style="padding: 4px 12px; border-radius: var(--radius-sm); font-size: 13px; cursor: pointer; background: var(--bg-hover); color: var(--text-regular);">审批中</span>
+                <span class="filter-tag-list" data-filter="approved" onclick="setQuickFilterList(this, 'approved')" style="padding: 4px 12px; border-radius: var(--radius-sm); font-size: 13px; cursor: pointer; background: var(--bg-hover); color: var(--text-regular);">已通过</span>
+                <span class="filter-tag-list" data-filter="draft" onclick="setQuickFilterList(this, 'draft')" style="padding: 4px 12px; border-radius: var(--radius-sm); font-size: 13px; cursor: pointer; background: var(--bg-hover); color: var(--text-regular);">草稿</span>
+                <span class="filter-tag-list" data-filter="rejected" onclick="setQuickFilterList(this, 'rejected')" style="padding: 4px 12px; border-radius: var(--radius-sm); font-size: 13px; cursor: pointer; background: var(--bg-hover); color: var(--text-regular);">已驳回</span>
+                <span class="filter-tag-list" data-filter="a-level" onclick="setQuickFilterList(this, 'a-level')" style="padding: 4px 12px; border-radius: var(--radius-sm); font-size: 13px; cursor: pointer; background: var(--bg-hover); color: var(--text-regular);">A级项目</span>
+                <span class="filter-tag-list" data-filter="high-amount" onclick="setQuickFilterList(this, 'high-amount')" style="padding: 4px 12px; border-radius: var(--radius-sm); font-size: 13px; cursor: pointer; background: var(--bg-hover); color: var(--text-regular);">大额(≥500万)</span>
+            </div>
+
+            <!-- 优化后的搜索筛选 -->
+            <div class="card" style="margin-bottom: 20px;">
+                <div class="card-body">
+                    <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;">
+                        <div style="display: flex; flex-direction: column; gap: 4px;">
+                            <label style="font-size: 12px; color: var(--text-regular);">项目编码</label>
+                            <input type="text" class="form-input" placeholder="输入编码..." id="search-code" style="width: 150px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 4px;">
+                            <label style="font-size: 12px; color: var(--text-regular);">项目名称</label>
+                            <input type="text" class="form-input" placeholder="输入名称..." id="search-name" style="width: 180px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 4px;">
+                            <label style="font-size: 12px; color: var(--text-regular);">审批状态</label>
+                            <select class="form-select" id="status-filter" style="width: 110px;">
+                                <option value="">全部状态</option>
+                                <option value="pending">审批中</option>
+                                <option value="approved">已通过</option>
+                                <option value="rejected">已驳回</option>
+                                <option value="draft">草稿</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 4px;">
+                            <label style="font-size: 12px; color: var(--text-regular);">立项来源</label>
+                            <select class="form-select" id="type-filter" style="width: 110px;">
+                                <option value="">全部来源</option>
+                                <option value="contract">合同立项</option>
+                                <option value="opportunity">商机立项</option>
+                                <option value="direct">直接立项</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 4px;">
+                            <label style="font-size: 12px; color: var(--text-regular);">项目等级</label>
+                            <select class="form-select" id="level-filter" style="width: 90px;">
+                                <option value="">全部等级</option>
+                                <option value="A">A级</option>
+                                <option value="B">B级</option>
+                                <option value="C">C级</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 4px;">
+                            <label style="font-size: 12px; color: var(--text-regular);">申请人</label>
+                            <input type="text" class="form-input" placeholder="输入姓名..." id="search-applicant" style="width: 90px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 4px;">
+                            <label style="font-size: 12px; color: var(--text-regular);">提交日期起</label>
+                            <input type="date" class="form-input" id="date-start" style="width: 130px;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 4px;">
+                            <label style="font-size: 12px; color: var(--text-regular);">提交日期止</label>
+                            <input type="date" class="form-input" id="date-end" style="width: 130px;">
+                        </div>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="btn btn-primary" onclick="searchProjects()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                查询
+                            </button>
+                            <button class="btn btn-default" onclick="resetSearch()">重置</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 优化后的列表 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <span class="card-title-bar"></span>
+                        立项申请列表
+                        <span style="font-size: 13px; font-weight: normal; color: var(--text-regular); margin-left: 8px;" id="list-count">共 5 条记录</span>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn btn-default btn-sm" onclick="exportProjects()">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            导出
+                        </button>
+                        <a href="project-init-apply.html" class="btn btn-primary btn-sm">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            新建立项
+                        </a>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="table" style="font-size: 13px;">
+                        <thead>
+                            <tr>
+                                <th style="width: 120px;">项目编码</th>
+                                <th style="width: 200px;">项目名称</th>
+                                <th style="width: 80px;">立项来源</th>
+                                <th style="width: 70px;">项目等级</th>
+                                <th style="width: 100px;">中标金额</th>
+                                <th style="width: 70px;">申请人</th>
+                                <th style="width: 70px;">当前审批人</th>
+                                <th style="width: 70px;">状态</th>
+                                <th style="width: 90px;">提交时间</th>
+                                <th style="width: 130px;">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="project-list">
+                            <!-- 列表数据由JS渲染 -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination">
+                    <span style="color: var(--text-regular); font-size: 13px;" id="pagination-info">共 5 条记录</span>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="page-btn" disabled>&lt;</button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn">&gt;</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 审批进度弹窗 -->
+    <div id="progress-modal" style="display: none;">
+        <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; display: flex; align-items: center; justify-content: center;" onclick="if(event.target===this)closeProgressModal()">
+            <div style="background: white; border-radius: var(--radius-lg); width: 600px; max-width: 95%; max-height: 90vh; overflow: auto; box-shadow: var(--shadow-lg);">
+                <div style="padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between;">
+                    <div style="font-size: 16px; font-weight: 600;">审批进度</div>
+                    <button onclick="closeProgressModal()" style="background: none; border: none; cursor: pointer; padding: 4px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                </div>
+                <div style="padding: 24px;" id="progress-content">
+                    <!-- 进度内容 -->
+                </div>
+            </div>
+        </div>
+        </main>
+    </div>
+
+    <script src="../js/common.js"></script>
+    <script>
+        // 模拟立项数据
+        const projectData = [
+            {
+                id: 'XM-2026-001',
+                code: 'ZY-JSGC-ZD-2026-001',
+                name: '新疆克拉玛依智慧油田建设项目',
+                source: 'contract',
+                sourceName: '合同立项',
+                level: 'A',
+                levelName: 'A级',
+                amount: '2,580.00',
+                amountValue: 2580.00,
+                applicant: '张经理',
+                approver: '王经理',
+                status: 'pending',
+                statusName: '审批中',
+                submitTime: '2026-05-28 14:30',
+                submitDate: '2026-05-28',
+                currentStep: 2,
+                steps: [
+                    { name: '提交申请', status: 'completed', time: '2026-05-28 14:30', user: '张经理' },
+                    { name: '部门经理审批', status: 'processing', time: null, user: '王经理' },
+                    { name: '分管领导审批', status: 'pending', time: null, user: '-' },
+                    { name: '资源配置', status: 'pending', time: null, user: '-' },
+                    { name: '项目启动', status: 'pending', time: null, user: '-' }
+                ]
+            },
+            {
+                id: 'XM-2026-002',
+                code: 'DF-JSFW-FZD-2026-002',
+                name: '中石化炼化技术咨询服务',
+                source: 'opportunity',
+                sourceName: '商机立项',
+                level: 'B',
+                levelName: 'B级',
+                amount: '180.00',
+                amountValue: 180.00,
+                applicant: '张经理',
+                approver: '-',
+                status: 'approved',
+                statusName: '已通过',
+                submitTime: '2026-05-25 09:15',
+                submitDate: '2026-05-25',
+                currentStep: 5,
+                steps: [
+                    { name: '提交申请', status: 'completed', time: '2026-05-25 09:15', user: '张经理' },
+                    { name: '部门经理审批', status: 'completed', time: '2026-05-25 16:20', user: '王经理' },
+                    { name: '分管领导审批', status: 'completed', time: '2026-05-26 10:00', user: '李总' },
+                    { name: '资源配置', status: 'completed', time: '2026-05-27 14:30', user: '资源管理员' },
+                    { name: '项目启动', status: 'completed', time: '2026-05-28 09:00', user: '系统' }
+                ]
+            },
+            {
+                id: 'XM-2026-003',
+                code: 'SH-WZCG-ZD-2026-003',
+                name: '国家管网物资采购项目',
+                source: 'direct',
+                sourceName: '直接立项',
+                level: 'C',
+                levelName: 'C级',
+                amount: '85.00',
+                amountValue: 85.00,
+                applicant: '张经理',
+                approver: '王经理',
+                status: 'rejected',
+                statusName: '已驳回',
+                submitTime: '2026-05-20 11:00',
+                submitDate: '2026-05-20',
+                currentStep: 1,
+                steps: [
+                    { name: '提交申请', status: 'completed', time: '2026-05-20 11:00', user: '张经理' },
+                    { name: '部门经理审批', status: 'rejected', time: '2026-05-20 15:30', user: '王经理', reason: '项目资料不完整，请补充合同附件' },
+                    { name: '分管领导审批', status: 'pending', time: null, user: '-' },
+                    { name: '资源配置', status: 'pending', time: null, user: '-' },
+                    { name: '项目启动', status: 'pending', time: null, user: '-' }
+                ]
+            },
+            {
+                id: 'XM-2026-004',
+                code: 'GW-JSZX-FZD-2026-004',
+                name: '中海油技术咨询项目',
+                source: 'contract',
+                sourceName: '合同立项',
+                level: 'B',
+                levelName: 'B级',
+                amount: '320.00',
+                amountValue: 320.00,
+                applicant: '李工',
+                approver: '李总',
+                status: 'pending',
+                statusName: '审批中',
+                submitTime: '2026-05-27 16:45',
+                submitDate: '2026-05-27',
+                currentStep: 3,
+                steps: [
+                    { name: '提交申请', status: 'completed', time: '2026-05-27 16:45', user: '李工' },
+                    { name: '部门经理审批', status: 'completed', time: '2026-05-28 09:00', user: '王经理' },
+                    { name: '分管领导审批', status: 'processing', time: null, user: '李总' },
+                    { name: '资源配置', status: 'pending', time: null, user: '-' },
+                    { name: '项目启动', status: 'pending', time: null, user: '-' }
+                ]
+            },
+            {
+                id: 'XM-2026-005',
+                code: 'HY-JSKF-ZD-2026-005',
+                name: '智能控制系统开发项目',
+                source: 'contract',
+                sourceName: '合同立项',
+                level: 'A',
+                levelName: 'A级',
+                amount: '1,200.00',
+                amountValue: 1200.00,
+                applicant: '王工',
+                approver: '-',
+                status: 'draft',
+                statusName: '草稿',
+                submitTime: '-',
+                submitDate: '2026-05-28',
+                currentStep: 0,
+                steps: [
+                    { name: '提交申请', status: 'draft', time: null, user: '王工' },
+                    { name: '部门经理审批', status: 'pending', time: null, user: '-' },
+                    { name: '分管领导审批', status: 'pending', time: null, user: '-' },
+                    { name: '资源配置', status: 'pending', time: null, user: '-' },
+                    { name: '项目启动', status: 'pending', time: null, user: '-' }
+                ]
+            }
+        ];
+
+        // 渲染项目列表
+        function renderProjectList(data = projectData) {
+            const tbody = document.getElementById('project-list');
+
+            // 更新记录数
+            document.getElementById('list-count').textContent = `共 ${data.length} 条记录`;
+            document.getElementById('pagination-info').textContent = `共 ${data.length} 条记录`;
+
+            if (data.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="10" style="text-align: center; padding: 60px;">
+                            <div class="empty-state" style="padding: 20px;">
+                                <div class="empty-icon" style="width: 60px; height: 60px; font-size: 24px;">📋</div>
+                                <div class="empty-title">暂无立项记录</div>
+                                <div class="empty-desc">点击右上角"新建立项"开始创建</div>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            // 立项来源颜色
+            const sourceColors = {
+                'contract': '#3b82f6',
+                'opportunity': '#8b5cf6',
+                'direct': '#10b981'
+            };
+
+            tbody.innerHTML = data.map(project => {
+                const statusClass = {
+                    'pending': 'processing',
+                    'approved': 'success',
+                    'rejected': 'danger',
+                    'draft': 'pending'
+                }[project.status];
+
+                const statusText = {
+                    'pending': '审批中',
+                    'approved': '已通过',
+                    'rejected': '已驳回',
+                    'draft': '草稿'
+                }[project.status];
+
+                const sourceColor = sourceColors[project.source] || 'var(--text-regular)';
+
+                // 优化后的操作按钮
+                let actions = '';
+                if (project.status === 'pending') {
+                    actions = `
+                        <span class="action-btn" onclick="viewProgress('${project.id}')">进度</span>
+                        <span class="action-btn-danger" onclick="withdrawApply('${project.id}')">撤回</span>
+                    `;
+                } else if (project.status === 'draft') {
+                    actions = `
+                        <span class="action-btn" onclick="editDraft('${project.id}')">编辑</span>
+                        <span class="action-btn-danger" onclick="deleteDraft('${project.id}')">删除</span>
+                    `;
+                } else if (project.status === 'rejected') {
+                    actions = `
+                        <span class="action-btn" onclick="viewProgress('${project.id}')">原因</span>
+                        <span class="action-btn" onclick="reapply('${project.id}')">重新申请</span>
+                    `;
+                } else {
+                    actions = `
+                        <span class="action-btn" onclick="viewDetail('${project.id}')">查看</span>
+                    `;
+                }
+
+                return `
+                    <tr>
+                        <td><code style="background: var(--bg-hover); padding: 2px 6px; border-radius: 4px; font-size: 11px;">${project.code}</code></td>
+                        <td>
+                            <div style="font-weight: 500; font-size: 13px;">${project.name}</div>
+                            <div style="font-size: 11px; color: var(--text-regular); margin-top: 2px;">${project.sourceName} · ${project.levelName}</div>
+                        </td>
+                        <td>
+                            <span style="font-size: 11px; padding: 2px 8px; border-radius: 10px; background: ${sourceColor}15; color: ${sourceColor}; border: 1px solid ${sourceColor}30;">${project.sourceName}</span>
+                        </td>
+                        <td><span class="status-tag ${project.level === 'A' ? 'danger' : project.level === 'B' ? 'warning' : 'success'}" style="font-size: 11px;">${project.levelName}</span></td>
+                        <td style="font-weight: 500; font-size: 13px;">¥${project.amount}万</td>
+                        <td style="font-size: 12px;">${project.applicant}</td>
+                        <td style="font-size: 12px;">${project.approver || '-'}</td>
+                        <td><span class="status-tag ${statusClass}" style="font-size: 11px;">${statusText}</span></td>
+                        <td style="color: var(--text-regular); font-size: 11px;">${project.submitTime}</td>
+                        <td>${actions}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // 查看审批进度
+        function viewProgress(projectId) {
+            const project = projectData.find(p => p.id === projectId);
+            if (!project) return;
+
+            const modal = document.getElementById('progress-modal');
+            const content = document.getElementById('progress-content');
+
+            content.innerHTML = `
+                <div style="margin-bottom: 20px; padding: 16px; background: var(--bg-hover); border-radius: var(--radius-md);">
+                    <div style="font-weight: 600; margin-bottom: 8px;">${project.name}</div>
+                    <div style="font-size: 13px; color: var(--text-secondary);">
+                        项目编码：${project.code} | 立项来源：${project.sourceName} | 项目等级：${project.levelName}
+                    </div>
+                </div>
+                <div style="position: relative; padding-left: 24px;">
+                    <div style="position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--border);"></div>
+                    ${project.steps.map((step, index) => {
+                        let icon, color, bg;
+                        if (step.status === 'completed') {
+                            icon = '✓';
+                            color = 'var(--success)';
+                            bg = 'var(--success-light)';
+                        } else if (step.status === 'processing') {
+                            icon = '●';
+                            color = 'var(--primary)';
+                            bg = 'var(--primary-light)';
+                        } else if (step.status === 'rejected') {
+                            icon = '✕';
+                            color = 'var(--danger)';
+                            bg = 'var(--danger-light)';
+                        } else if (step.status === 'draft') {
+                            icon = '✎';
+                            color = 'var(--warning)';
+                            bg = 'var(--warning-light)';
+                        } else {
+                            icon = '○';
+                            color = 'var(--text-placeholder)';
+                            bg = 'var(--bg-hover)';
+                        }
+
+                        return `
+                            <div style="position: relative; margin-bottom: 20px;">
+                                <div style="position: absolute; left: -24px; width: 16px; height: 16px; border-radius: 50%; background: ${bg}; color: ${color}; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: bold; border: 2px solid ${color};">${icon}</div>
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                    <div>
+                                        <div style="font-weight: 600; color: ${step.status === 'pending' ? 'var(--text-regular)' : 'var(--text-primary)'};">${step.name}</div>
+                                        <div style="font-size: 12px; color: var(--text-regular); margin-top: 4px;">
+                                            ${step.status === 'completed' ? `✓ ${step.time} 由 ${step.user} 处理` : 
+                                              step.status === 'processing' ? `⏳ 等待 ${step.user} 处理` : 
+                                              step.status === 'rejected' ? `✕ ${step.time} 被 ${step.user} 驳回${step.reason ? '：' + step.reason : ''}` :
+                                              step.status === 'draft' ? `✎ 草稿状态，待提交` : '等待处理'}
+                                        </div>
+                                    </div>
+                                    ${step.status === 'processing' ? '<span style="background: var(--primary); color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px;">当前</span>' : ''}
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+                <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border-light); display: flex; gap: 12px; justify-content: flex-end;">
+                    ${project.status === 'pending' ? `
+                        <button class="btn btn-default" onclick="withdrawApply('${project.id}'); closeProgressModal();">撤回申请</button>
+                        <button class="btn btn-primary" onclick="urgeApproval('${project.id}'); closeProgressModal();">催办</button>
+                    ` : project.status === 'rejected' ? `
+                        <button class="btn btn-default" onclick="closeProgressModal();">关闭</button>
+                        <button class="btn btn-primary" onclick="reapply('${project.id}'); closeProgressModal();">重新申请</button>
+                    ` : `
+                        <button class="btn btn-default" onclick="closeProgressModal();">关闭</button>
+                    `}
+                </div>
+            `;
+
+            modal.style.display = 'block';
+        }
+
+        // 关闭进度弹窗
+        function closeProgressModal() {
+            document.getElementById('progress-modal').style.display = 'none';
+        }
+
+        // 撤回申请
+        function withdrawApply(projectId) {
+            Confirm.show('确认撤回', '撤回后需要重新提交审批，是否确认？', () => {
+                Message.success('撤回成功');
+                // 实际项目中这里会调用API
+            });
+        }
+
+        // 编辑草稿
+        function editDraft(projectId) {
+            window.location.href = `project-init-apply.html?edit=${projectId}`;
+        }
+
+        // 删除草稿
+        function deleteDraft(projectId) {
+            Confirm.show('确认删除', '删除后无法恢复，是否确认？', () => {
+                Message.success('删除成功');
+                // 实际项目中这里会调用API
+            });
+        }
+
+        // 重新申请
+        function reapply(projectId) {
+            window.location.href = `project-init-apply.html?reapply=${projectId}`;
+        }
+
+        // 查看详情
+        function viewDetail(projectId) {
+            window.location.href = `project-detail.html?id=${projectId}`;
+        }
+
+        // 催办
+        function urgeApproval(projectId) {
+            Message.success('催办消息已发送给审批人');
+        }
+
+        // 更新统计数据
+        function updateStatsList() {
+            const total = projectData.length;
+            const pending = projectData.filter(p => p.status === 'pending').length;
+            const approved = projectData.filter(p => p.status === 'approved').length;
+            const aLevel = projectData.filter(p => p.level === 'A').length;
+            const totalAmount = projectData.reduce((sum, p) => sum + p.amountValue, 0);
+
+            document.getElementById('stat-total-list').textContent = total;
+            document.getElementById('stat-pending-list').textContent = pending;
+            document.getElementById('stat-approved-list').textContent = approved;
+            document.getElementById('stat-a-level-list').textContent = aLevel;
+            document.getElementById('stat-amount-list').textContent = totalAmount.toLocaleString();
+        }
+
+        // 快捷筛选
+        function quickFilterList(type) {
+            // 重置所有筛选条件
+            resetSearch();
+
+            switch(type) {
+                case 'pending':
+                    document.getElementById('status-filter').value = 'pending';
+                    break;
+                case 'approved':
+                    document.getElementById('status-filter').value = 'approved';
+                    break;
+                case 'draft':
+                    document.getElementById('status-filter').value = 'draft';
+                    break;
+                case 'rejected':
+                    document.getElementById('status-filter').value = 'rejected';
+                    break;
+                case 'a-level':
+                    document.getElementById('level-filter').value = 'A';
+                    break;
+                case 'high-amount':
+                    // 大额项目筛选（金额≥500万）
+                    const highAmountItems = projectData.filter(p => p.amountValue >= 500);
+                    renderProjectList(highAmountItems);
+                    updateQuickFilterTagsList(type);
+                    return;
+            }
+
+            searchProjects();
+            updateQuickFilterTagsList(type);
+        }
+
+        // 设置快捷筛选标签样式
+        function setQuickFilterList(element, type) {
+            quickFilterList(type);
+        }
+
+        // 更新快捷筛选标签样式
+        function updateQuickFilterTagsList(activeType) {
+            const tags = document.querySelectorAll('.filter-tag-list');
+            tags.forEach(tag => {
+                if (tag.dataset.filter === activeType) {
+                    tag.style.background = 'var(--primary)';
+                    tag.style.color = 'white';
+                } else {
+                    tag.style.background = 'var(--bg-hover)';
+                    tag.style.color = 'var(--text-regular)';
+                }
+            });
+        }
+
+        // 搜索（支持多条件）
+        function searchProjects() {
+            const code = document.getElementById('search-code').value.trim().toLowerCase();
+            const name = document.getElementById('search-name').value.trim().toLowerCase();
+            const status = document.getElementById('status-filter').value;
+            const type = document.getElementById('type-filter').value;
+            const level = document.getElementById('level-filter').value;
+            const applicant = document.getElementById('search-applicant').value.trim();
+            const dateStart = document.getElementById('date-start').value;
+            const dateEnd = document.getElementById('date-end').value;
+
+            // 如果所有条件都为空，显示全部
+            if (!code && !name && !status && !type && !level && !applicant && !dateStart && !dateEnd) {
+                renderProjectList();
+                return;
+            }
+
+            let filtered = projectData.filter(p => {
+                // 项目编码
+                if (code && !p.code.toLowerCase().includes(code)) return false;
+                // 项目名称
+                if (name && !p.name.toLowerCase().includes(name)) return false;
+                // 审批状态
+                if (status && p.status !== status) return false;
+                // 立项来源
+                if (type && p.source !== type) return false;
+                // 项目等级
+                if (level && p.level !== level) return false;
+                // 申请人
+                if (applicant && !p.applicant.includes(applicant)) return false;
+                // 申请日期范围
+                if (dateStart && p.submitDate && p.submitDate < dateStart) return false;
+                if (dateEnd && p.submitDate && p.submitDate > dateEnd) return false;
+
+                return true;
+            });
+
+            renderProjectList(filtered);
+        }
+
+        // 重置搜索
+        function resetSearch() {
+            document.getElementById('search-code').value = '';
+            document.getElementById('search-name').value = '';
+            document.getElementById('status-filter').value = '';
+            document.getElementById('type-filter').value = '';
+            document.getElementById('level-filter').value = '';
+            document.getElementById('search-applicant').value = '';
+            document.getElementById('date-start').value = '';
+            document.getElementById('date-end').value = '';
+            updateQuickFilterTagsList('all');
+            renderProjectList();
+        }
+
+        // 导出功能
+        function exportProjects() {
+            Message.info('正在导出立项台账...');
+            setTimeout(() => {
+                Message.success('导出成功，请查看下载文件');
+            }, 1000);
+        }
+
+        // 显示消息中心
+        function showMessageCenter() {
+            Message.info('消息中心功能开发中...');
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProjectList();
+            updateStatsList();
+        });
+    </script>
+</body>
+</html>
